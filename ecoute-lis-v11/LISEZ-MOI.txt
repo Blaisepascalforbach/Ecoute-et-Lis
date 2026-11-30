@@ -1,0 +1,30 @@
+V15 — Correction du suivi vocal des sélections
+Le serveur et le moteur INT8 de la V14 sont inchangés. La lecture d’une sélection utilise les positions réelles des mots dans le document, y compris sur plusieurs phrases. La sélection est effacée visuellement au démarrage pour laisser place au surlignage vocal. Le suivi mot à mot nécessite une voix qui fournit les événements de frontière de mot.
+
+ÉCOUTE & LIS V14 — prototype expérimental optimisé
+
+MISE À JOUR SUR MAC
+Arrêter le serveur précédent (Ctrl+C dans le Terminal du serveur).
+Télécharger ecoute-et-lis-v14.zip dans Téléchargements.
+Exécuter :
+unzip -o ~/Downloads/ecoute-et-lis-v14.zip -d ~/Downloads && cd ~/Downloads/ecoute-lis-v11 && bash Lancer.command
+Le dossier conserve volontairement son ancien nom afin de réutiliser .venv et le cache du modèle. Ne pas supprimer ces fichiers.
+Le premier lancement installe CTranslate2 4.9.1 (roue compatible macOS ARM64/Python 3.13 publiée sur PyPI), puis convertit le modèle NLLB déjà présent dans le cache Hugging Face vers INT8. Prévoir de l'espace disque supplémentaire pour les poids convertis. Cette conversion n'a lieu qu'une fois. Aucun téléchargement supplémentaire des poids NLLB n'est normalement nécessaire. Si le cache est absent/incomplet ou la conversion échoue, retour explicite au moteur PyTorch V13 (plus lent). L'état /health indique backend et device, ainsi qu'une éventuelle erreur d'optimisation.
+Accès : open http://127.0.0.1:8765/ depuis un second Terminal.
+Vérifier : curl -sS http://127.0.0.1:8765/health
+Attendu : state=ready, backend=ctranslate2-int8, device=cpu. Le CPU est ici volontairement utilisé avec INT8 ; ce n'est pas une perte accidentelle de MPS.
+
+VALIDATION RÉELLE
+Tester des mots non présents dans les corrections :
+time curl --max-time 120 -sS http://127.0.0.1:8765/batch -H 'Content-Type: application/json' -d '{"q":["Amicalement","contenus","Le professeur distribue une feuille.","Calcule le périmètre du rectangle."],"source":"fr","target":"tr"}'
+Pour mesurer le moteur brut (sans corrections, sans cache) et comparer les temps à froid et à chaud, arrêter le serveur, puis lancer :
+cd ~/Downloads/ecoute-lis-v11 && bash Lancer.command --benchmark
+Le diagnostic optionnel --benchmark teste tr, ka, ps, ar, imprime les traductions brutes et les réponses corrigées. Il ne valide pas leur sens automatiquement. Redémarrer ensuite avec bash Lancer.command.
+
+CHANGEMENTS
+Conversion INT8 CTranslate2, décodage séparé des mots et phrases, cache temporaire, préchargement progressif et reprise après erreur de lot. Les requêtes interactives sont prioritaires mais n'interrompent pas une inférence déjà lancée. Traduction intégrale groupée (jusqu'à quatre passages) et conservation des groupes de texte. Corrections exactes ciblées en turc et arabe sur les erreurs observées ; pas de remplacement automatique des termes à l'intérieur de phrases arbitraires. Le reste est traduit par le moteur, sans limitation à un glossaire. La qualité des corrections et des autres traductions doit être revue avec un locuteur compétent. Un mot isolé est ambigu : utiliser « Traduire la phrase » pour le contexte.
+Onze langues et réglages d'accessibilité conservés.
+
+TESTS ET LIMITES
+Tests locaux : syntaxe Python/JS/Bash, requêtes HTTP, cache, corrections ciblées et adaptation du format CT2 avec moteur simulé. Le modèle INT8 n'a pas été exécuté dans l'environnement de développement ; gains de vitesse et qualité sur Mac M2 non validés. La quantification ne garantit pas la précision. NLLB-200 distilled 600M est un modèle de recherche (CC-BY-NC 4.0), non destiné à la production selon sa fiche : https://huggingface.co/facebook/nllb-200-distilled-600M. Ne pas présenter les traductions comme certifiées.
+Confidentialité : traduction via serveur local 127.0.0.1 ; aucun document conservé sur disque par le moteur. Les dépendances PDF/OCR peuvent être chargées en ligne. Validation institutionnelle nécessaire avant déploiement. Voix locales fr-FR pour le français.

@@ -1,0 +1,7 @@
+.env
+.env.*
+quota.sqlite3*
+*.pyc
+__pycache__/
+.venv/
+.DS_Store

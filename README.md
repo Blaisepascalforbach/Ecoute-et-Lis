@@ -1,25 +1,20 @@
-# Écoute & Lis — V16
+# Écoute & Lis — V21 classe
 
-Prototype de liseuse pédagogique inclusive et multilingue.
+Liseuse pédagogique inclusive et multilingue. Version de référence pour l’expérimentation en classe : V21, aide lexicale courte au survol, traduction volontaire du passage, lecture vocale française et personnalisation de l’affichage.
 
-- Interface V16 validée lors des essais locaux : traduction au survol et synchronisation de la lecture vocale.
-- Serveur V14/V15 inchangé : NLLB-200, CTranslate2 INT8, onze langues d’appui.
-- Importation PDF, Word, TXT et images ; personnalisation typographique et visuelle ; voix locales fr-FR.
+## Installation complète
 
-## Démarrage local sur Mac
+Télécharger le ZIP du dépôt, puis utiliser les deux dossiers :
+- [ecoute-lis-v11](./ecoute-lis-v11) : moteur V16 CTranslate2 INT8 et interface historique, port 8765. Lancer `bash Lancer.command` dans ce dossier.
+- [ecoute-lis-v18](./ecoute-lis-v18) : interface V21 et passerelle classe, port 8767. Lancer `bash Lancer.command` dans un second Terminal, une fois le moteur V16 prêt.
+- Ouvrir `http://127.0.0.1:8767/` dans Chrome. Voir le [guide V21 complet](./ecoute-lis-v18/README.md).
 
-Python 3.10 à 3.13 requis. Dans le dossier du projet :
+Pour un Mac déjà configuré, conserver les dossiers existants et l’environnement du moteur. Les anciens fichiers à la racine restent conservés à titre historique (V16) ; utiliser les deux dossiers ci-dessus pour la version V21.
 
-```sh
-bash Lancer.command
-```
+## Accès des élèves
 
-Ouvrir `http://127.0.0.1:8765/`. Contrôler le moteur avec `curl -sS http://127.0.0.1:8765/health`. Le premier démarrage installe les dépendances, télécharge et convertit le modèle si nécessaire. Pour une installation existante, conserver le dossier et le cache du modèle.
-
-## Publication et accès des élèves
-
-GitHub héberge le code. GitHub Pages ne peut pas exécuter le serveur Python de traduction. La version actuelle écoute uniquement sur 127.0.0.1 et ne doit pas être exposée directement à Internet. Pour un accès partagé, prévoir un hébergement institutionnel ou un service Python autorisé, avec HTTPS, contrôle d’accès, limitation des requêtes et validation institutionnelle de la confidentialité. Générer le QR code à partir de l’URL effective de l’application après validation de la traduction en ligne.
+GitHub conserve le code, ne fait pas tourner le moteur Python. Aucun abonnement ni Google Cloud dans la V21. Pour l’essai sur réseau local autorisé, suivre le guide V21 : lancer la passerelle avec `--classe IP_PRIVEE`, tester l’URL affichée dans le Terminal depuis un poste élève et créer un QR code pour cette URL exacte. Le jeton change à chaque lancement. Ne pas exposer le serveur à Internet. En réseau HTTP local, Chrome natif peut être indisponible : INT8 prend alors le relais. Textes non personnels et non confidentiels uniquement, après accord du responsable réseau.
 
 ## Limites
 
-Prototype expérimental. Les traductions peuvent être erronées, en particulier le vocabulaire disciplinaire. Les onze langues ne sont pas toutes validées linguistiquement. Le modèle NLLB-200 distilled 600M est sous licence CC-BY-NC 4.0 et sa fiche précise qu’il n’est pas destiné à la production : https://huggingface.co/facebook/nllb-200-distilled-600M. Les documents ne sont pas volontairement conservés par le serveur de traduction ; les bibliothèques PDF et OCR peuvent nécessiter des téléchargements externes. Aucun poids de modèle, environnement Python ni document d’élève inclus dans ce dépôt.
+Prototype d’essai, pas un service public de production. Les onze langues et la charge simultanée restent à éprouver, et la précision lexicale et grammaticale est perfectible. Le modèle NLLB-200 est destiné à la recherche et sous licence CC-BY-NC 4.0 ; vérifier ses conditions d'utilisation avant tout déploiement. Aucun poids de modèle, clé ni document d’élève inclus.
