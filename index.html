@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Écoute &amp; Lis – V16</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Écoute &amp; Lis – V21 web</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:light;--bg:#edf1ef;--paper:#fdfefc;--ink:#20302d;--sub:#4c605a;--accent:#176353;--on:#fff;--line:#cbd6d1;--border:#72867e;--soft:#dceee6;--mark:#ffe18a;--markink:#252c20;--focus:#995000}
 body[data-theme=cream]{--bg:#eee8db;--paper:#fff8e9;--ink:#342b21;--sub:#5f5140;--accent:#305d49;--line:#d3c7b2;--border:#857663;--soft:#e7e4c9;--mark:#ffd783}
@@ -28,20 +28,22 @@ body[data-theme=sage]{--bg:#dce7e1;--paper:#e7f0eb;--ink:#20302d;--sub:#435b50;-
 #reader[hidden]{display:none!important}
 .translation-pop:not(.pinned){border:0!important;box-shadow:none!important;padding:.15rem .35rem!important}.word.lookup{outline:0!important;box-shadow:none!important;border:0!important;background:transparent!important;text-decoration:underline;text-underline-offset:.18em} 
 .reading-text .word.selection-reading:not(.now){background:var(--soft);border-radius:.12em}.reading-text[data-follow=none] .word.selection-reading{background:transparent}.reading-text[data-follow=sentence] .word.selection-reading.now{background:var(--soft);color:inherit;text-decoration:none}
+
 </style></head>
 <body data-theme="light"><a class="skip" href="#reader">Aller au texte</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h9v11z"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-voice" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0q4 3 0 6m3-9q7 6 0 12"/></symbol></defs></svg>
-<header><div class="shell row between"><div><h1>Écoute &amp; Lis</h1><p class="hint subtitle">Lis à ton rythme. <span aria-label="Version 16">· V16</span></p></div><button id="openSettings" aria-expanded="false" aria-controls="settings"><span aria-hidden="true" style="font-size:1.25rem">Aa</span> Affichage</button></div></header>
+<header><div class="shell row between"><div><h1>Écoute &amp; Lis</h1><p class="hint subtitle">Lis à ton rythme. <span aria-label="Version 21">· V21 web · mots</span></p></div><button id="openSettings" aria-expanded="false" aria-controls="settings"><span aria-hidden="true" style="font-size:1.25rem">Aa</span> Affichage</button></div></header>
 <main class="main"><section class="reader-card" id="drop" aria-labelledby="mainTitle">
 <div class="filebar"><div class="row"><button id="openFile"><svg aria-hidden="true"><use href="#i-folder"/></svg> Ouvrir un document</button><button id="openPaste"><svg aria-hidden="true"><use href="#i-paste"/></svg> Coller un texte</button><input id="file" type="file" hidden accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"><span class="hint" id="fileName">PDF · Word · TXT · Image</span></div><p id="importstatus" class="status" role="status" hidden></p></div>
 <div class="toolbar" aria-label="Commandes de lecture"><button id="play" class="primary"><svg aria-hidden="true"><use id="playIcon" href="#i-play"/></svg><span id="playLabel">Écouter</span></button><button id="stop" disabled><svg aria-hidden="true"><use href="#i-stop"/></svg> Arrêter</button><div class="divider" aria-hidden="true"></div><div class="speed"><label for="rate">Vitesse</label><select id="rate"><option value="0.6">0,6 ×</option><option value="0.8" selected>0,8 ×</option><option value="1">1 ×</option><option value="1.2">1,2 ×</option></select></div><button id="voiceOpen" class="subtle" aria-label="Choisir la voix"><svg aria-hidden="true"><use href="#i-voice"/></svg> Voix</button><div class="translation-bar"><label for="supportLang">Ma langue</label><select id="supportLang"><option value="">Sans traduction</option><option value="tr">Türkçe</option><option value="ka">ქართული</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="ro">Română</option><option value="bs">Bosanski</option><option value="sr">Српски</option></select><button id="translationSetup" class="subtle icon-only" hidden aria-label="Réglages de traduction" title="Réglages de traduction">⚙</button><button id="enableTranslation" hidden>Préparer la traduction</button><button id="translateAll" hidden aria-pressed="false">Traduire le texte</button><button id="cancelFull" hidden>Annuler</button><span id="translationReady" class="translate-ready" role="status" hidden></span></div></div>
 <section id="settings" hidden aria-labelledby="settingsTitle"><div class="row between"><h2 id="settingsTitle">Mon confort de lecture</h2><button id="closeSettings">Fermer</button></div><div class="visual-grid"><div class="field"><label for="font">Police</label><select id="font"><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option><option value="Tahoma,sans-serif">Tahoma</option><option value="Georgia,serif">Georgia</option><option value="system-ui,sans-serif">Police de l’appareil</option><option value="monospace">Monospace</option></select></div><div class="field"><h3 id="sizeLabel">Taille du texte</h3><div class="stepper" role="group" aria-labelledby="sizeLabel"><button id="sizeMinus" aria-label="Diminuer la taille du texte">A−</button><output id="sizeOut" aria-live="polite"></output><button id="sizePlus" aria-label="Agrandir le texte">A+</button></div><input id="size" type="hidden" value="26"></div><div class="field"><h3 id="spacingLabel">Interligne</h3><div class="spacing-options" role="group" aria-labelledby="spacingLabel"><button type="button" class="spacing-option" data-spacing="1.5" aria-pressed="false" aria-label="Interligne Serré"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 12H37"/><path d="M5 18H37"/><path d="M5 24H37"/></svg><span>Serré</span></button><button type="button" class="spacing-option" data-spacing="1.8" aria-pressed="true" aria-label="Interligne Aéré"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 8H37"/><path d="M5 18H37"/><path d="M5 28H37"/></svg><span>Aéré</span></button><button type="button" class="spacing-option" data-spacing="2.2" aria-pressed="false" aria-label="Interligne Très aéré"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 4H37"/><path d="M5 18H37"/><path d="M5 32H37"/></svg><span>Très aéré</span></button></div></div><div class="field"><h3>Fond du texte</h3><div class="swatches"><button type="button" data-theme="light" aria-pressed="true" aria-label="Fond Clair"><span class="swatch" style="background:#fdfefc;color:#20302d">Aa</span><span>Clair</span></button><button type="button" data-theme="cream" aria-pressed="false" aria-label="Fond Crème"><span class="swatch" style="background:#fff8e9;color:#342b21">Aa</span><span>Crème</span></button><button type="button" data-theme="sage" aria-pressed="false" aria-label="Fond Vert doux"><span class="swatch" style="background:#e7f0eb;color:#20302d">Aa</span><span>Vert doux</span></button><button type="button" data-theme="dark" aria-pressed="false" aria-label="Fond Sombre"><span class="swatch" style="background:#1c292e;color:#f2f6f7">Aa</span><span>Sombre</span></button><button type="button" data-theme="high" aria-pressed="false" aria-label="Fond Contraste fort"><span class="swatch" style="background:#fff;color:#000">Aa</span><span>Contraste fort</span></button></div></div><div class="field"><h3 id="alignLabel">Alignement</h3><div class="align-options" role="group" aria-labelledby="alignLabel"><button type="button" data-align="left" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M3 10H15 M3 15H21 M3 20H15"/></svg>Gauche</button><button type="button" data-align="center" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M6 10H18 M3 15H21 M6 20H18"/></svg>Centré</button><button type="button" data-align="right" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M9 10H21 M3 15H21 M9 20H21"/></svg>Droite</button><button type="button" data-align="justify" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M3 10H21 M3 15H21 M3 20H21"/></svg>Justifié</button></div></div></div><details class="more"><summary>Réglages avancés</summary><div class="advanced-grid"><div class="field"><label for="spacing">Interligne précis <output id="spacingOut"></output></label><input id="spacing" type="range" min="1.3" max="2.6" step=".1" value="1.8"></div><div class="field"><label for="letters">Espacement des lettres <output id="lettersOut"></output></label><input id="letters" type="range" min="0" max=".16" step=".02" value="0"></div><div class="field"><label for="words">Espacement des mots <output id="wordsOut"></output></label><input id="words" type="range" min="0" max=".32" step=".04" value="0"></div><div class="field"><label for="para">Espacement des paragraphes <output id="paraOut"></output></label><input id="para" type="range" min=".5" max="2.5" step=".1" value="1.1"></div><div class="field"><label for="width">Largeur de lecture <output id="widthOut"></output></label><input id="width" type="range" min="35" max="80" step="5" value="60"></div><div class="field"><label for="follow">Repérage pendant l’écoute</label><select id="follow"><option value="word">Mot et phrase</option><option value="sentence">Phrase seule</option><option value="none">Aucun</option></select></div><div class="field"><label for="direction">Sens de lecture</label><select id="direction"><option value="auto">Automatique</option><option value="ltr">Gauche → droite</option><option value="rtl">Droite → gauche</option></select></div><label><input id="focus" type="checkbox"> Une phrase à la fois</label></div></details><div class="row" style="margin-top:.7rem"><button id="reset" class="subtle">Réinitialiser</button></div></section><div class="reader-heading row between"><h2 id="mainTitle">Mon texte</h2><span class="hint" id="position"></span></div>
 <div class="reading"><p class="hint" style="margin-bottom:1.35rem" id="readhint">Clique sur un mot pour l’écouter.</p><div id="fullProgress" hidden><span id="fullMessage" role="status"></span><progress id="fullMeter" value="0" max="1" aria-label="Progression de la traduction"></progress></div><div id="fullTranslation" class="reading-text" tabindex="0" role="region" aria-label="Traduction intégrale" hidden></div><div id="reader" class="reading-text" tabindex="0" role="region" aria-label="Texte à lire" aria-describedby="readhint" data-follow="word" dir="auto"></div><div class="select-action" id="selectionBox" hidden><button id="selection"><svg aria-hidden="true"><use href="#i-voice"/></svg> Écouter</button> <button id="translateSelection" hidden>Traduire</button></div></div>
-<div class="bottom row between"><div class="nav row"><button id="prev" class="icon-only" aria-label="Phrase précédente" title="Phrase précédente"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button id="one">Écouter la phrase</button><button id="phraseHelp" hidden>Traduire la phrase</button><button id="next" class="icon-only" aria-label="Phrase suivante" title="Phrase suivante"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div><p id="status" class="status" role="status"></p></div></section><p class="footer hint">Sans compte. Traduction sur cet ordinateur. Les voix dépendent de ton appareil.</p></main>
+<div class="bottom row between"><div class="nav row"><button id="prev" class="icon-only" aria-label="Phrase précédente" title="Phrase précédente"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button id="one">Écouter la phrase</button><button id="phraseHelp" hidden>Traduire la phrase</button><button id="next" class="icon-only" aria-label="Phrase suivante" title="Phrase suivante"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div><p id="status" class="status" role="status"></p></div></section><p class="footer hint">Sans compte. Traduction Chrome sur cet ordinateur (Chrome récent sur ordinateur). Pour les langues non disponibles, demander la version INT8 à ton enseignant. Les voix dépendent de ton appareil.</p></main>
 <dialog id="pasteDialog" aria-labelledby="pasteTitle"><div class="row between"><h2 id="pasteTitle">Mon texte</h2><button id="cancelPaste">Fermer</button></div><label for="source" class="hint">Écris ou colle ton cours.</label><textarea id="source"></textarea><div class="row" style="margin-top:.7rem"><button id="apply" class="primary">Lire ce texte</button></div></dialog>
 <dialog id="voiceDialog" aria-labelledby="voiceTitle"><div class="row between"><h2 id="voiceTitle">Voix</h2><button id="closeVoice">Fermer</button></div><div class="field"><label for="lang">Langue de lecture</label><select id="lang"><option value="fr">Français (France)</option><option value="tr">Türkçe</option><option value="ka">ქართული</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option><option value="bs">Bosanski</option><option value="sr">Српски</option></select></div><div class="field"><label for="voice">Voix locale</label><select id="voice"></select></div><p class="hint" id="voiceInfo"></p><p class="hint" style="margin-top:.6rem">Pour un cours en français, garde Français (France). La langue de traduction se choisit dans « Ma langue ».</p></dialog>
 <div id="translationPop" class="translation-pop" role="region" aria-label="Traduction" hidden><div class="row between"><span id="transOriginal" class="trans-original"></span></div><strong id="transValue" class="trans-value" dir="auto" aria-live="polite"></strong><p id="transNote" class="hint"></p><button id="closeTranslation" class="dismiss" aria-label="Fermer la traduction">×</button><button id="translateSentence" hidden>Traduire la phrase</button></div>
-<dialog id="translationDialog" class="translation-setup" aria-labelledby="translationTitle"><div class="row between"><h2 id="translationTitle">Traduction</h2><button id="closeTranslationSetup">Fermer</button></div><p>Le moteur de traduction fonctionne sur cet ordinateur. Tous les mots peuvent être traduits par le moteur local. Quelques corrections ciblées complètent les traductions automatiques.</p><p class="hint">Si le moteur est arrêté, ouvre le fichier Lancer.command. Le premier démarrage nécessite Internet pour installer le modèle. Aucun texte n’est transmis à un service de traduction distant.</p><button id="prepareTranslator">Vérifier le moteur</button><p class="hint" id="translatorStatus" role="status"></p></dialog>
+<dialog id="translationDialog" class="translation-setup" aria-labelledby="translationTitle"><div class="row between"><h2 id="translationTitle">Traduction</h2><button id="closeTranslationSetup">Fermer</button></div><p>Chrome traduit sur cet appareil lorsque la langue est disponible. Certaines langues nécessitent la version locale complète avec INT8, à demander à ton enseignant. Aucun texte n’est envoyé à un service de traduction distant.</p><div class="row"><button id="prepareTranslator">Activer Chrome</button><button id="useInt8" hidden style="display:none">Utiliser INT8</button></div><p class="hint" id="translatorStatus" role="status" aria-live="polite"></p></dialog>
+
 <script>
 'use strict';const $=id=>document.getElementById(id);const reader=$('reader');const demo='Le matin, Lina arrive au lycée. Elle entre dans la salle de classe.\n\nLe professeur distribue une feuille. Lina lit la consigne et souligne les mots importants.';let text=demo, sentences=[],active=0,voices=[],run=0,current=null,mode='idle',selectionText='',selectionParts=[];const synth=window.speechSynthesis;const defaults={font:'Arial,sans-serif',size:'26',spacing:'1.8',letters:'0',words:'0',para:'1.1',width:'60',follow:'word'};
 function status(s){$('status').textContent=s||''}function position(){ $('position').textContent=sentences.length?`${active+1} / ${sentences.length} phrases`:'';$('prev').disabled=active<=0;$('next').disabled=active>=sentences.length-1;$('one').disabled=!sentences.length||!voices.length;}
@@ -121,59 +123,130 @@ function setAlignment(v){alignment=v;for(const el of [reader,$('fullTranslation'
 function setDirection(){reader.dir=$('direction').value;reader.querySelectorAll('.paragraph').forEach(p=>p.dir=reader.dir);setAlignment(alignment)}
 const preferences=stored();for(const k of Object.keys(defaults)){if(preferences[k]!=null)$(k).value=preferences[k]};if(['light','cream','sage','dark','high'].includes(preferences.theme))theme(preferences.theme);$('focus').checked=preferences.focus===true;if(['auto','ltr','rtl'].includes(preferences.direction))$('direction').value=preferences.direction;if(['',...LANGS].includes(preferences.supportLang))$('supportLang').value=preferences.supportLang;if(['0.6','0.8','1','1.2'].includes(preferences.rate))$('rate').value=preferences.rate;alignment=['left','center','right','justify','auto'].includes(preferences.alignment)?preferences.alignment:'auto';setDirection();appearance();
 for(const k of Object.keys(defaults))$(k).addEventListener('input',savePreferences);for(const id of ['focus','rate'])$(id).addEventListener('change',savePreferences);document.querySelectorAll('.swatches button,.spacing-option,#sizePlus,#sizeMinus').forEach(b=>b.addEventListener('click',savePreferences));document.querySelectorAll('[data-align]').forEach(b=>b.onclick=()=>setAlignment(b.dataset.align));$('direction').onchange=setDirection;$('reset').addEventListener('click',()=>{$('direction').value='auto';alignment='auto';setDirection();savePreferences()});
-function updateSupport(){hideTranslation();const enabled=!!$('supportLang').value;$('readhint').textContent=enabled?'Survole un mot : traduction. Clique : écoute.':'Clique sur un mot pour l’écouter.';$('translateSelection').hidden=!enabled;$('prepareTranslator').disabled=!enabled;refreshTranslationUI();savePreferences()}
+function updateSupport(){hideTranslation();const enabled=!!$('supportLang').value;$('readhint').textContent=enabled?'Survole un mot : traduction courte. Clique : écoute.':'Clique sur un mot pour l’écouter.';$('translateSelection').hidden=!enabled;$('prepareTranslator').disabled=!enabled;refreshTranslationUI();savePreferences()}
 $('supportLang').onchange=updateSupport;
 function hideTranslation(){translationSeq++;clearTimeout(hoverTimer);clearTimeout(closeTimer);$('translationPop').hidden=true;$('translationPop').classList.remove('pinned');anchor?.classList.remove('lookup');anchor=null;pinned=false}
 function placeTranslation(el){const pop=$('translationPop');if(pop.hidden)return;let r=el?.getBoundingClientRect?.()||reader.getBoundingClientRect();const w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2));let y=r.top-h-8;if(y<10)y=Math.min(innerHeight-h-10,r.bottom+8);pop.style.left=x+'px';pop.style.top=Math.max(10,y)+'px'}
-function engineReady(lang){return !!lang&&backendState==='ready'&&availableLanguages.includes(lang)}
-let engineName="", prepEpoch=0, prepKey='', prepRunning=false, prepSummary='', prepIncomplete=false;
+// V21: native Chrome first; same-origin classroom INT8 fallback.
+const routes=new Map(), availability=new Map();let checkSerial=0, activating=false;
+const relayBase=new URL('.',location.href).href.replace(/\/$/,'');
+function engineReady(lang){return !!lang&&routes.has(lang)}
+let engineName='', prepEpoch=0, prepKey='', prepRunning=false, prepSummary='', prepIncomplete=false;
 function invalidatePrep(){prepEpoch++;prepKey='';prepRunning=false;prepSummary='';prepIncomplete=false;}
 function wordTerms(){return [...new Set([...reader.querySelectorAll('.word')].map(w=>norm(w.textContent)).filter(t=>t&&/[\p{L}\p{N}]/u.test(t)))];}
 function cacheValue(key,value){if(cache.size>=100000)cache.clear();cache.set(key,{value});}
 async function localFetch(url, options={}, ms=30000){
  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),ms);
- try{const response=await fetch(url,{...options,signal:controller.signal});const data=await response.json();if(!response.ok)throw Error(data.error||'HTTP '+response.status);return data}
+ try{const response=await fetch(url,{...options,signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error'});const data=await response.json();if(!response.ok)throw Error(data.error||'HTTP '+response.status);return data}
  finally{clearTimeout(timer)}
+}
+async function translateBatch(terms,lang){
+ const route=routes.get(lang);if(!route)throw Error('Active la traduction pour cette langue.');
+ let values;
+ if(route.kind==='local'){
+   values=[];for(const term of terms)values.push(await route.translator.translate(term));
+ }else{
+   throw Error('Moteur distant non configuré dans la version web.');
+ }
+ if(routes.get(lang)!==route)throw Error('Moteur changé ou désactivé.');
+ if(!Array.isArray(values)||values.length!==terms.length||values.some(v=>typeof v!=='string'||!v.trim()))throw Error('Réponse de traduction incomplète.');
+ return values.map(translatedText=>({translatedText}));
 }
 async function batchTerms(terms,lang,background=true){
  const missing=terms.filter(t=>!cache.has(lang+'|'+t)&&!pending.has(lang+'|'+t));if(!missing.length)return;
- const job=(async()=>{const d=await localFetch('/batch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:missing,source:'fr',target:lang,background})},30000);if(!Array.isArray(d.translations)||d.translations.length!==missing.length)throw Error(d.error||'Réponse incomplète');return d.translations})();
+ const job=(async()=>{return await translateBatch(missing,lang)})();
  for(const [i,t] of missing.entries()){const key=lang+'|'+t;const task=job.then(a=>{const v=a[i]?.translatedText;if(typeof v!=='string'||!v.trim())throw Error('Traduction vide');cacheValue(key,v.trim());return cache.get(key)});pending.set(key,task);task.catch(()=>{}).finally(()=>{if(pending.get(key)===task)pending.delete(key)});}
  await Promise.allSettled(missing.map(t=>pending.get(lang+'|'+t)));await job;
 }
-async function prepareWords(force=false){
- const lang=$('supportLang').value;if(!engineReady(lang)||fullBusy)return;
- const key=lang+'|'+text;if(!force&&prepKey===key)return;const epoch=++prepEpoch;prepKey=key;prepRunning=true;prepIncomplete=false;const terms=wordTerms();let failed=false;
- const count=()=>terms.filter(t=>cache.has(lang+'|'+t)).length;
- const report=()=>{prepSummary='Aide lexicale : '+count()+' / '+terms.length+' mots différents préparés.';refreshTranslationUI(prepSummary)};
- report();try{await new Promise(r=>setTimeout(r,700));for(let i=0;i<terms.length;i+=4){if(epoch!==prepEpoch)return;while(fullBusy||interactiveBusy>0){await new Promise(r=>setTimeout(r,300));if(epoch!==prepEpoch)return}try{await batchTerms(terms.slice(i,i+4),lang)}catch(e){failed=true;console.warn('Préparation partielle',e)}if(epoch!==prepEpoch)return;report();await new Promise(r=>setTimeout(r,150));}}catch(e){failed=true;}finally{if(epoch===prepEpoch){prepRunning=false;const n=count();prepIncomplete=n<terms.length;prepSummary=n===terms.length?'Aide lexicale prête : '+n+' / '+terms.length+' mots différents.': 'Aide lexicale : '+n+' / '+terms.length+' mots préparés. Les autres seront demandés au survol.';refreshTranslationUI(prepSummary);if(failed||n<terms.length)$('enableTranslation').hidden=false;}}}
-
+// Demand-driven translation: no automatic document-wide vocabulary upload, even after activation.
+async function prepareWords(){refreshTranslationUI()}
 function refreshTranslationUI(message=''){
- const lang=$('supportLang').value,ready=engineReady(lang),enabled=!!lang;
- $('translateAll').hidden=!enabled;$('translateAll').disabled=!ready||fullBusySafe();$('enableTranslation').hidden=!enabled||(ready&&!prepIncomplete);$('enableTranslation').textContent=ready?'Réessayer les mots':'Vérifier le traducteur';$('translateSelection').disabled=!ready;$('phraseHelp').hidden=!enabled||reader.hidden;$('phraseHelp').disabled=!ready||fullBusySafe();
- const el=$('translationReady');el.hidden=!enabled;el.textContent=message||(ready?(prepSummary||'Traducteur local prêt.'):backendState==='ready'?'Langue non disponible sur ce serveur.':'')||({checking:'Vérification du traducteur…',loading:'Préparation du traducteur sur cet ordinateur… '+(backendError||''),error:'Traducteur non disponible. Ouvre l’application avec le lanceur.',offline:'Traducteur arrêté. Ouvre l’application avec le lanceur.'}[backendState]||'');
- $('readhint').textContent=enabled?(ready?'Survole un mot : traduction. Clique : écoute.':'Clique sur un mot pour l’écouter. Traduction en attente.'):'Choisis « Ma langue » pour traduire. Clique sur un mot pour l’écouter.';
+ const lang=$('supportLang').value,ready=engineReady(lang),enabled=!!lang,route=routes.get(lang);
+ $('translateAll').hidden=!enabled;$('translateAll').disabled=!ready||fullBusySafe();$('enableTranslation').hidden=!enabled||ready;$('enableTranslation').disabled=activating||(!ready&&enabled&&(!availability.has(lang)||availability.get(lang)==='unavailable'));$('enableTranslation').textContent='Activer la traduction';$('translateSelection').disabled=!ready;$('phraseHelp').hidden=!enabled||reader.hidden;$('phraseHelp').disabled=!ready||fullBusySafe();$('translationSetup').hidden=!enabled;
+ $('translationReady').hidden=!enabled;$('translationReady').textContent=message||(ready?(route.kind==='local'?'Chrome · traduction locale à la demande':'Traduction locale'):(backendError||'Active la traduction pour cette langue.'));
+ $('readhint').textContent=enabled?(ready?'Survole un mot : traduction courte. Clique : écoute.':'Clique sur un mot pour l’écouter. Traduction en attente.'):'Choisis « Ma langue » pour traduire. Clique sur un mot pour l’écouter.';
 }
 function fullBusySafe(){return $('cancelFull')&&!$('cancelFull').hidden}
+function nativeOptions(lang){return {sourceLanguage:'fr',targetLanguage:lang}}
 async function checkEngine(){
- if(healthJob)return healthJob;
- if(location.protocol==='file:'){backendState='offline';refreshTranslationUI();return false}
- healthJob=(async()=>{
- const lang=$('supportLang').value,wasReady=engineReady(lang);
- try{const data=await localFetch('/health',{cache:'no-store'},5000);availableLanguages=Array.isArray(data.languages)?data.languages:[];backendState=data.state==='ready'?'ready':data.state==='error'?'error':'loading';backendError=data.error||(data.state==='loading'?data.stage||'':'');engineName=data.backend||'';if(data.optimization_error)engineName+=' (optimisation indisponible)';}
- catch(e){backendState='offline';backendError=e.message;availableLanguages=[]}
- refreshTranslationUI();if(engineReady($('supportLang').value)){prepareWords();if(!wasReady&&hoverWord?.isConnected&&!pinned){queueHover(hoverWord)}}else if(wasReady){invalidatePrep()}
- return engineReady($('supportLang').value);
- })();try{return await healthJob}finally{healthJob=null}
+ const lang=$('supportLang').value,serial=++checkSerial;if(!lang){backendError='';refreshTranslationUI();return false}
+ if(routes.has(lang)){backendError='';refreshTranslationUI();return true}
+ backendError='Vérification de la traduction locale…';refreshTranslationUI();let state='unavailable';
+ try{if(globalThis.Translator?.availability)state=await globalThis.Translator.availability(nativeOptions(lang))}catch{}
+ if(serial!==checkSerial||lang!==$('supportLang').value||routes.has(lang))return engineReady($('supportLang').value);
+ availability.set(lang,['available','downloadable','downloading'].includes(state)?state:'unavailable');const local=['available','downloadable','downloading'].includes(state);
+ $('prepareTranslator').disabled=!local||activating;$('translatorStatus').textContent='';
+ if(!local){return await useInt8(lang,serial,false)}
+ backendError='Chrome : active la traduction locale (premier téléchargement possible).';refreshTranslationUI();return false;
 }
-async function activateTranslation(){return checkEngine()}
+async function useInt8(lang=$('supportLang').value,serial=++checkSerial,close=true){
+ if(!lang||serial!==checkSerial||lang!==$('supportLang').value)return false;
+ const supported=!!globalThis.Translator?.create;
+ backendError=supported?(availability.get(lang)==='unavailable'?'Cette langue n’est pas disponible dans Chrome sur cet appareil. Demande la version INT8 à ton enseignant.':'Le moteur Chrome n’a pas pu démarrer. Réessaie après le téléchargement.'):'Traduction intégrée indisponible : ouvre cette application dans Chrome récent sur ordinateur.';
+ $('translatorStatus').textContent=backendError;refreshTranslationUI();return false;
+}
+async function activateTranslation(){return engineReady($('supportLang').value)}
+async function activateNative(){
+ const lang=$('supportLang').value;if(!lang||activating)return; if(engineReady(lang)){refreshTranslationUI();return}
+ if(!globalThis.Translator?.create||availability.get(lang)==='unavailable'){await useInt8(lang);return}
+ activating=true;refreshTranslationUI('Préparation du modèle Chrome…');$('prepareTranslator').disabled=true;
+ try{
+ // create called immediately from the click handler, before any await (user activation).
+ const translator=await globalThis.Translator.create({...nativeOptions(lang),monitor(m){m.addEventListener('downloadprogress',e=>{if(lang===$('supportLang').value)refreshTranslationUI('Téléchargement Chrome : '+Math.round(e.loaded*100)+' %')})}});
+ routes.set(lang,{kind:'local',translator});backendError='';$('translatorStatus').textContent='Traduction locale prête.';
+ }catch(e){if(lang===$('supportLang').value)await useInt8(lang);}
+ finally{activating=false;refreshTranslationUI();$('prepareTranslator').disabled=availability.get($('supportLang').value)==='unavailable';if(engineReady(lang)&&lang===$('supportLang').value){closeDialog('translationDialog');if(hoverWord?.isConnected)queueHover(hoverWord)}else if(lang!==$('supportLang').value)checkEngine()}
+}
 async function lookup(term,lang,full=false){
  if(!engineReady(lang))throw Error('Traducteur non prêt');
  const clean=full?term.trim():norm(term);if(!clean||!/[\p{L}\p{N}]/u.test(clean))return {value:term};
  const key=lang+'|'+clean;if(cache.has(key))return cache.get(key);if(pending.has(key)){try{return await pending.get(key)}catch{if(cache.has(key))return cache.get(key);}}
- interactiveBusy++;const job=(async()=>{const data=await localFetch('/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:clean,source:'fr',target:lang})},30000);if(typeof data.translatedText!=='string'||!data.translatedText.trim())throw Error(data.error||'Traduction vide');const result={value:data.translatedText.trim()};cacheValue(key,result.value);return result;})();pending.set(key,job);try{return await job}finally{interactiveBusy--;if(pending.get(key)===job)pending.delete(key)}
+ interactiveBusy++;const job=(async()=>{const [data]=await translateBatch([clean],lang);const result={value:data.translatedText.trim()};cacheValue(key,result.value);return result;})();pending.set(key,job);try{return await job}finally{interactiveBusy--;if(pending.get(key)===job)pending.delete(key)}
 }
-async function showTranslation(term,el,idx=-1,keep=false){const lang=$('supportLang').value;if(!lang||!term.trim()||fullBusy||!engineReady(lang))return;term=term.trim();if(term.length>1000){status('Sélectionne un passage plus court (1 000 caractères maximum).');return}hideTranslation();pinned=keep;anchor=el;currentTerm=term;currentSentence=idx;el?.classList.add('lookup');const token=++translationSeq;const pop=$('translationPop');pop.classList.toggle('pinned',keep);$('transValue').textContent='Traduction…';$('transValue').dir=rtl.has(lang)?'rtl':'ltr';$('transValue').lang=lang;pop.hidden=false;placeTranslation(el);try{const result=await lookup(term,lang,keep&&/\s/u.test(term.trim()));if(token!==translationSeq)return;if(!result?.value){hideTranslation();refreshTranslationUI();return}$('transValue').textContent=result.value;placeTranslation(el)}catch{if(token!==translationSeq)return;$('transValue').textContent='À réessayer';placeTranslation(el);refreshTranslationUI('Traduction momentanément indisponible. Survole le mot à nouveau ou vérifie le traducteur.');$('enableTranslation').hidden=false;}}
+// Aide lexicale courte : règles ciblées de désambiguïsation, pas d'analyse grammaticale complète.
+const verbalSubject=/^(?:je|j|tu|il|elle|on|nous|vous|ils|elles|ce|qui|ça|cela)$/u;
+const nounDeterminer=/^(?:le|la|les|un|une|des|du|au|aux|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|votre|leur|leurs|ce|cet|cette|ces|quel|quelle|quels|quelles)$/u;
+const properExclusions=/^(?:hier|aujourd'hui|demain|puis|ensuite|alors|ici|là|dans|sur|sous|avec|sans|pour|par|entre|vers|chez|et|ou|mais|donc|si|quand|comment|voici|voilà|bonjour|non|oui|très|chaque|tout|toute|tous|toutes|quelques|plusieurs)$/u;
+function lexicalSource(term,el,idx){
+ const clean=norm(term), lower=clean.toLocaleLowerCase('fr');
+ const sentence=sentences[idx];const words=sentence?.words||[];const n=words.findIndex(w=>w.el===el);
+ if(n<0)return clean;
+ const rawAt=i=>i>=0&&i<words.length?norm(sentence.text.slice(words[i].start,words[i].end)):'';
+ const prev=rawAt(n-1),before=prev.toLocaleLowerCase('fr'),after=rawAt(n+1).toLocaleLowerCase('fr');
+ const prev2=rawAt(n-2).toLocaleLowerCase('fr');
+ const namedSubject=/^\p{Lu}[\p{L}\p{M}’'-]+$/u.test(prev)&&!nounDeterminer.test(before)&&!properExclusions.test(before);
+ const nominalSubject=n>1&&nounDeterminer.test(prev2)&&/^[\p{L}\p{M}]+$/u.test(before)&&!nounDeterminer.test(before);
+ const subject=verbalSubject.test(before)||namedSubject||nominalSubject;
+ // A preceding determiner normally signals the noun; never rewrite « le lit » or « la porte ».
+ if(!nounDeterminer.test(before)){
+  if(lower==='lit'&&subject)return 'lire';
+  if(lower==='porte'&&subject&&nounDeterminer.test(after))return 'porter';
+  if(lower==='entre'&&subject&&/^(?:dans|en|au|aux|chez|par|à)$/u.test(after))return 'entrer';
+ }
+ // These common finite forms have a single usual lexical sense. Return an infinitive.
+ const verbs={souligne:'souligner',soulignent:'souligner',soulignez:'souligner',distribue:'distribuer',distribuent:'distribuer',distribuez:'distribuer'};
+ return Object.hasOwn(verbs,lower)?verbs[lower]:clean;
+}
+function shortLexicalValue(value){
+ const v=String(value??'').trim();
+ // Reject paragraph-like outputs; allow short multiword equivalents (e.g. « to read »).
+ if(!v||v.length>100||/[\r\n]/u.test(v)||v.split(/\s+/u).length>5)return '';
+ return v;
+}
+async function showTranslation(term,el,idx=-1,keep=false){
+ const lang=$('supportLang').value;if(!lang||!term.trim()||fullBusy||!engineReady(lang))return;term=term.trim();if(term.length>1000){status('Sélectionne un passage plus court (1 000 caractères maximum).');return}
+ hideTranslation();pinned=keep;anchor=el;currentTerm=term;currentSentence=idx;el?.classList.add('lookup');const token=++translationSeq;const route=routes.get(lang);const valid=()=>token===translationSeq&&routes.get(lang)===route&&$('supportLang').value===lang;
+ const pop=$('translationPop');pop.classList.toggle('pinned',keep);$('transOriginal').textContent=term;$('transNote').textContent='';$('transValue').textContent='Traduction…';$('transValue').dir=rtl.has(lang)?'rtl':'ltr';$('transValue').lang=lang;pop.hidden=false;placeTranslation(el);
+ try{
+ const isWord=idx>=0&&el?.classList.contains('word');
+ const source=isWord?lexicalSource(term,el,idx):term;
+ const result=await lookup(source,lang,!isWord);if(!valid())return;
+ const value=isWord?shortLexicalValue(result?.value):result?.value;
+ // No automatic passage translation on word hover, even when the lexical output is uncertain.
+ $('transValue').textContent=value||(isWord?'À vérifier':'À réessayer');
+ placeTranslation(el);
+ }catch{if(!valid())return;$('transValue').textContent='À réessayer';placeTranslation(el);refreshTranslationUI('Traduction momentanément indisponible. Survole le mot à nouveau ou vérifie le traducteur.');$('enableTranslation').hidden=false;}
+}
 $('phraseHelp').onclick=()=>{const sentence=sentences[active];if(sentence&&!reader.hidden)showTranslation(sentence.text,sentence.el,-1,true)};$('closeTranslation').onclick=hideTranslation;$('translateSentence').onclick=()=>{const sentence=sentences[currentSentence];if(sentence)showTranslation(sentence.text,sentence.el,-1,true)};
 function queueHover(w){
  clearTimeout(hoverTimer);clearTimeout(closeTimer);
@@ -186,8 +259,9 @@ reader.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;cons
 reader.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;const w=e.target.closest('.word');if(!w||w.contains(e.relatedTarget))return;if(hoverWord===w)hoverWord=null;clearTimeout(hoverTimer);clearTimeout(closeTimer);if(!pinned)closeTimer=setTimeout(()=>{if(!hoverWord)hideTranslation()},180)});
 reader.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!engineReady($('supportLang').value))return;const w=e.target.closest('.word');if(!w)return;suppressWordClick=false;clearTimeout(touchTimer);touchTimer=setTimeout(()=>{suppressWordClick=true;showTranslation(w.textContent,w,Number(w.dataset.i),true)},550)});for(const ev of ['pointerup','pointercancel','pointermove'])reader.addEventListener(ev,()=>clearTimeout(touchTimer));reader.addEventListener('click',()=>setTimeout(()=>suppressWordClick=false,0));
 $('translateSelection').addEventListener('pointerdown',e=>{captureSelection();e.preventDefault()});$('translateSelection').onclick=()=>{captureSelection();if(selectionText)showTranslation(selectionText,$('translateSelection'),-1,true)};document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTranslation()});document.addEventListener('pointerdown',e=>{if(pinned&&!$('translationPop').contains(e.target)&&!reader.contains(e.target))hideTranslation()});window.addEventListener('resize',()=>placeTranslation(anchor));window.addEventListener('scroll',()=>{if(anchor)placeTranslation(anchor)},{passive:true});
-$('translationSetup').style.display='none';$('translationSetup').onclick=()=>showDialog('translationDialog');$('closeTranslationSetup').onclick=()=>closeDialog('translationDialog');
-$('prepareTranslator').onclick=async()=>{await checkEngine();$('translatorStatus').textContent=backendState==='ready'?'Le moteur local est prêt : '+engineName:backendError||'Le moteur local est en préparation ou arrêté.'};$('enableTranslation').onclick=async()=>{if(await checkEngine())prepareWords(true)};
+$('translationSetup').onclick=()=>{const lang=$('supportLang').value;const route=routes.get(lang);$('prepareTranslator').disabled=!!route||availability.get(lang)==='unavailable';showDialog('translationDialog')};$('closeTranslationSetup').onclick=()=>closeDialog('translationDialog');
+$('prepareTranslator').onclick=activateNative;$('enableTranslation').onclick=()=>{const lang=$('supportLang').value;if(availability.has(lang)&&availability.get(lang)!=='unavailable'&&globalThis.Translator?.create){activateNative()}else{useInt8()}};
+$('useInt8').onclick=()=>useInt8();
 // V9 — traduire tous les passages, avec retour au texte original.
 let fullEpoch=0, fullBusy=false, fullSaved=null;
 function resetFull(){fullEpoch++;fullBusy=false;fullSaved=null;const r=$('fullTranslation');r.hidden=true;r.replaceChildren();reader.hidden=false;$('fullProgress').hidden=true;$('cancelFull').hidden=true;$('translateAll').disabled=!engineReady($('supportLang').value);$('translateAll').textContent='Traduire le texte';$('translateAll').setAttribute('aria-pressed','false');$('selectionBox').hidden=true;}
@@ -201,7 +275,7 @@ async function translateAll(){
  try{
  if(!engineReady(lang))await activateTranslation();
  if(epoch!==fullEpoch||lang!==$('supportLang').value||snapshot!==text)return;
- if(!engineReady(lang)){refreshTranslationUI('Traduction intégrale non disponible : prépare un moteur de traduction.');return}
+ if(!engineReady(lang)){refreshTranslationUI('Traduction intégrale non disponible : active la traduction.');return}
  const groups=snapshot.replace(/\r\n?/g,'\n').trim().split(/\n+/u).filter(p=>p.trim()).map(chunksOf);
  const total=groups.reduce((n,g)=>n+g.length,0);if(!total)return;
  $('fullTranslation').replaceChildren();$('fullProgress').hidden=false;$('fullMeter').max=total;$('fullMeter').value=0;$('fullMessage').textContent='Traduction en cours…';
@@ -211,6 +285,6 @@ async function translateAll(){
  }catch(e){if(epoch===fullEpoch){$('fullProgress').hidden=true;refreshTranslationUI('Traduction interrompue. Réessaie ou vérifie le moteur.');console.warn(e);status('Traduction du texte impossible. Réessaie.');}}finally{if(epoch===fullEpoch){fullBusy=false;$('translateAll').disabled=!engineReady($('supportLang').value);$('cancelFull').hidden=true;refreshTranslationUI();}}
 }
 $('translateAll').onclick=translateAll;$('cancelFull').onclick=()=>{resetFull();status('Traduction annulée.');};
-$('supportLang').addEventListener('change',()=>{invalidatePrep();resetFull();refreshTranslationUI();if(engineReady($('supportLang').value)){prepareWords();if(hoverWord?.isConnected)queueHover(hoverWord)}else checkEngine();});
-updateSupport();checkEngine();setInterval(()=>{if(!fullBusy)checkEngine()},3000);
+$('supportLang').addEventListener('change',()=>{invalidatePrep();resetFull();checkEngine();});
+updateSupport();checkEngine();
 </script></body></html>
