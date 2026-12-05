@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Écoute &amp; Lis – V21 web</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Écoute &amp; Lis – V22 web</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:light;--bg:#edf1ef;--paper:#fdfefc;--ink:#20302d;--sub:#4c605a;--accent:#176353;--on:#fff;--line:#cbd6d1;--border:#72867e;--soft:#dceee6;--mark:#ffe18a;--markink:#252c20;--focus:#995000}
 body[data-theme=cream]{--bg:#eee8db;--paper:#fff8e9;--ink:#342b21;--sub:#5f5140;--accent:#305d49;--line:#d3c7b2;--border:#857663;--soft:#e7e4c9;--mark:#ffd783}
@@ -29,16 +29,36 @@ body[data-theme=sage]{--bg:#dce7e1;--paper:#e7f0eb;--ink:#20302d;--sub:#435b50;-
 .translation-pop:not(.pinned){border:0!important;box-shadow:none!important;padding:.15rem .35rem!important}.word.lookup{outline:0!important;box-shadow:none!important;border:0!important;background:transparent!important;text-decoration:underline;text-underline-offset:.18em} 
 .reading-text .word.selection-reading:not(.now){background:var(--soft);border-radius:.12em}.reading-text[data-follow=none] .word.selection-reading{background:transparent}.reading-text[data-follow=sentence] .word.selection-reading.now{background:var(--soft);color:inherit;text-decoration:none}
 
+.assistant{margin-top:1.2rem;padding:1.1rem clamp(.9rem,3vw,1.8rem)}.assistant-head{margin-bottom:.4rem}.assistant-actions{margin:.7rem 0}.assistant>*,.assistant-body>*{flex-shrink:0}.assistant-body>.assistant-log{flex-shrink:1}.assistant-log{display:flex;flex-direction:column;gap:.7rem;margin:.4rem 0 .8rem}.assistant-log:empty{display:none}.ai-msg{border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;max-width:min(70ch,100%);font-size:1.1rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.user{align-self:flex-end;background:var(--soft)}.ai-msg.bot{align-self:flex-start;background:var(--paper)}.ai-msg.error{border-color:var(--focus)}.ai-msg .ai-label{display:block;font-size:.8rem;font-weight:700;color:var(--sub);margin-bottom:.2rem}.ai-msg .ai-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;white-space:normal}.ai-msg .ai-tools button{min-height:36px;padding:.35rem .7rem;font-size:.9rem}.ai-msg .ai-translation{display:block;margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--line);color:var(--sub)}.ai-word.ai-now{background:var(--mark);color:var(--markink);border-radius:3px}.assistant-form{align-items:stretch;flex-wrap:nowrap}.assistant-form textarea{min-height:3.2rem;flex:1}.assistant-note{margin-top:.6rem}.assistant-head-tools{gap:.3rem}.assistant-head-tools button{min-height:40px;padding:.4rem .6rem}#aiVoice[aria-pressed=false]{opacity:.7}.mic{min-width:44px;padding:.5rem}.mic.listening{background:var(--accent);color:var(--on);border-color:var(--accent)}.ai-msg.speaking{box-shadow:0 0 0 2px var(--accent)}
+@media(min-width:1000px){.main{max-width:1560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,30rem);gap:1.2rem;align-items:start}.main>.footer{grid-column:1/-1}.assistant{margin-top:0;position:sticky;top:1rem;max-height:calc(100dvh - 2rem);display:flex;flex-direction:column}.assistant-body{display:flex;flex-direction:column;min-height:0;flex:1}.assistant-log{flex:1;min-height:8rem;overflow:auto;padding:.2rem .3rem .2rem 0;margin-bottom:.6rem}.assistant-log:empty{display:block}.assistant-actions button{flex:1 1 calc(50% - .65rem)}#aiToggle{display:none}}
+@media(max-width:999.98px){.assistant h2{font-size:1.05rem}#aiVoiceLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.assistant-note{display:none}.assistant-head{flex-wrap:nowrap}.ai-long{display:none}.assistant-head-tools{flex-wrap:nowrap}.assistant{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;max-height:52dvh;display:flex;flex-direction:column;box-shadow:0 -8px 28px rgb(0 0 0 / .2);padding-block:.7rem}.assistant-body{display:flex;flex-direction:column;min-height:0;flex:1}.assistant-log{flex:1;overflow:auto}.assistant-tagline{display:none}.assistant.collapsed .assistant-body{display:none}body{padding-bottom:9rem}body.ai-open{padding-bottom:54dvh}html:has(body.ai-open){scroll-padding-bottom:54dvh}.assistant-actions{flex-wrap:nowrap;overflow-x:auto;margin:.5rem 0}.assistant-actions button{flex:none}}.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ai-quiz-answer{display:flex;gap:.5rem;margin-top:.6rem;white-space:normal}.ai-quiz-answer textarea{min-height:2.8rem;flex:1}
 </style></head>
 <body data-theme="light"><a class="skip" href="#reader">Aller au texte</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h9v11z"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-voice" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0q4 3 0 6m3-9q7 6 0 12"/></symbol></defs></svg>
-<header><div class="shell row between"><div><h1>Écoute &amp; Lis</h1><p class="hint subtitle">Lis à ton rythme. <span aria-label="Version 21">· V21 web · mots</span></p></div><button id="openSettings" aria-expanded="false" aria-controls="settings"><span aria-hidden="true" style="font-size:1.25rem">Aa</span> Affichage</button></div></header>
+<header><div class="shell row between"><div><h1>Écoute &amp; Lis</h1><p class="hint subtitle">Lis à ton rythme. <span aria-label="Version 22">· V22 web · assistant</span></p></div><button id="openSettings" aria-expanded="false" aria-controls="settings"><span aria-hidden="true" style="font-size:1.25rem">Aa</span> Affichage</button></div></header>
 <main class="main"><section class="reader-card" id="drop" aria-labelledby="mainTitle">
 <div class="filebar"><div class="row"><button id="openFile"><svg aria-hidden="true"><use href="#i-folder"/></svg> Ouvrir un document</button><button id="openPaste"><svg aria-hidden="true"><use href="#i-paste"/></svg> Coller un texte</button><input id="file" type="file" hidden accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"><span class="hint" id="fileName">PDF · Word · TXT · Image</span></div><p id="importstatus" class="status" role="status" hidden></p></div>
 <div class="toolbar" aria-label="Commandes de lecture"><button id="play" class="primary"><svg aria-hidden="true"><use id="playIcon" href="#i-play"/></svg><span id="playLabel">Écouter</span></button><button id="stop" disabled><svg aria-hidden="true"><use href="#i-stop"/></svg> Arrêter</button><div class="divider" aria-hidden="true"></div><div class="speed"><label for="rate">Vitesse</label><select id="rate"><option value="0.6">0,6 ×</option><option value="0.8" selected>0,8 ×</option><option value="1">1 ×</option><option value="1.2">1,2 ×</option></select></div><button id="voiceOpen" class="subtle" aria-label="Choisir la voix"><svg aria-hidden="true"><use href="#i-voice"/></svg> Voix</button><div class="translation-bar"><label for="supportLang">Ma langue</label><select id="supportLang"><option value="">Sans traduction</option><option value="tr">Türkçe</option><option value="ka">ქართული</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="ro">Română</option><option value="bs">Bosanski</option><option value="sr">Српски</option></select><button id="translationSetup" class="subtle icon-only" hidden aria-label="Réglages de traduction" title="Réglages de traduction">⚙</button><button id="enableTranslation" hidden>Préparer la traduction</button><button id="translateAll" hidden aria-pressed="false">Traduire le texte</button><button id="cancelFull" hidden>Annuler</button><span id="translationReady" class="translate-ready" role="status" hidden></span></div></div>
 <section id="settings" hidden aria-labelledby="settingsTitle"><div class="row between"><h2 id="settingsTitle">Mon confort de lecture</h2><button id="closeSettings">Fermer</button></div><div class="visual-grid"><div class="field"><label for="font">Police</label><select id="font"><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option><option value="Tahoma,sans-serif">Tahoma</option><option value="Georgia,serif">Georgia</option><option value="system-ui,sans-serif">Police de l’appareil</option><option value="monospace">Monospace</option></select></div><div class="field"><h3 id="sizeLabel">Taille du texte</h3><div class="stepper" role="group" aria-labelledby="sizeLabel"><button id="sizeMinus" aria-label="Diminuer la taille du texte">A−</button><output id="sizeOut" aria-live="polite"></output><button id="sizePlus" aria-label="Agrandir le texte">A+</button></div><input id="size" type="hidden" value="26"></div><div class="field"><h3 id="spacingLabel">Interligne</h3><div class="spacing-options" role="group" aria-labelledby="spacingLabel"><button type="button" class="spacing-option" data-spacing="1.5" aria-pressed="false" aria-label="Interligne Serré"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 12H37"/><path d="M5 18H37"/><path d="M5 24H37"/></svg><span>Serré</span></button><button type="button" class="spacing-option" data-spacing="1.8" aria-pressed="true" aria-label="Interligne Aéré"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 8H37"/><path d="M5 18H37"/><path d="M5 28H37"/></svg><span>Aéré</span></button><button type="button" class="spacing-option" data-spacing="2.2" aria-pressed="false" aria-label="Interligne Très aéré"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 4H37"/><path d="M5 18H37"/><path d="M5 32H37"/></svg><span>Très aéré</span></button></div></div><div class="field"><h3>Fond du texte</h3><div class="swatches"><button type="button" data-theme="light" aria-pressed="true" aria-label="Fond Clair"><span class="swatch" style="background:#fdfefc;color:#20302d">Aa</span><span>Clair</span></button><button type="button" data-theme="cream" aria-pressed="false" aria-label="Fond Crème"><span class="swatch" style="background:#fff8e9;color:#342b21">Aa</span><span>Crème</span></button><button type="button" data-theme="sage" aria-pressed="false" aria-label="Fond Vert doux"><span class="swatch" style="background:#e7f0eb;color:#20302d">Aa</span><span>Vert doux</span></button><button type="button" data-theme="dark" aria-pressed="false" aria-label="Fond Sombre"><span class="swatch" style="background:#1c292e;color:#f2f6f7">Aa</span><span>Sombre</span></button><button type="button" data-theme="high" aria-pressed="false" aria-label="Fond Contraste fort"><span class="swatch" style="background:#fff;color:#000">Aa</span><span>Contraste fort</span></button></div></div><div class="field"><h3 id="alignLabel">Alignement</h3><div class="align-options" role="group" aria-labelledby="alignLabel"><button type="button" data-align="left" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M3 10H15 M3 15H21 M3 20H15"/></svg>Gauche</button><button type="button" data-align="center" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M6 10H18 M3 15H21 M6 20H18"/></svg>Centré</button><button type="button" data-align="right" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M9 10H21 M3 15H21 M9 20H21"/></svg>Droite</button><button type="button" data-align="justify" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21 M3 10H21 M3 15H21 M3 20H21"/></svg>Justifié</button></div></div></div><details class="more"><summary>Réglages avancés</summary><div class="advanced-grid"><div class="field"><label for="spacing">Interligne précis <output id="spacingOut"></output></label><input id="spacing" type="range" min="1.3" max="2.6" step=".1" value="1.8"></div><div class="field"><label for="letters">Espacement des lettres <output id="lettersOut"></output></label><input id="letters" type="range" min="0" max=".16" step=".02" value="0"></div><div class="field"><label for="words">Espacement des mots <output id="wordsOut"></output></label><input id="words" type="range" min="0" max=".32" step=".04" value="0"></div><div class="field"><label for="para">Espacement des paragraphes <output id="paraOut"></output></label><input id="para" type="range" min=".5" max="2.5" step=".1" value="1.1"></div><div class="field"><label for="width">Largeur de lecture <output id="widthOut"></output></label><input id="width" type="range" min="35" max="80" step="5" value="60"></div><div class="field"><label for="follow">Repérage pendant l’écoute</label><select id="follow"><option value="word">Mot et phrase</option><option value="sentence">Phrase seule</option><option value="none">Aucun</option></select></div><div class="field"><label for="direction">Sens de lecture</label><select id="direction"><option value="auto">Automatique</option><option value="ltr">Gauche → droite</option><option value="rtl">Droite → gauche</option></select></div><label><input id="focus" type="checkbox"> Une phrase à la fois</label></div></details><div class="row" style="margin-top:.7rem"><button id="reset" class="subtle">Réinitialiser</button></div></section><div class="reader-heading row between"><h2 id="mainTitle">Mon texte</h2><span class="hint" id="position"></span></div>
 <div class="reading"><p class="hint" style="margin-bottom:1.35rem" id="readhint">Clique sur un mot pour l’écouter.</p><div id="fullProgress" hidden><span id="fullMessage" role="status"></span><progress id="fullMeter" value="0" max="1" aria-label="Progression de la traduction"></progress></div><div id="fullTranslation" class="reading-text" tabindex="0" role="region" aria-label="Traduction intégrale" hidden></div><div id="reader" class="reading-text" tabindex="0" role="region" aria-label="Texte à lire" aria-describedby="readhint" data-follow="word" dir="auto"></div><div class="select-action" id="selectionBox" hidden><button id="selection"><svg aria-hidden="true"><use href="#i-voice"/></svg> Écouter</button> <button id="translateSelection" hidden>Traduire</button></div></div>
-<div class="bottom row between"><div class="nav row"><button id="prev" class="icon-only" aria-label="Phrase précédente" title="Phrase précédente"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button id="one">Écouter la phrase</button><button id="phraseHelp" hidden>Traduire la phrase</button><button id="next" class="icon-only" aria-label="Phrase suivante" title="Phrase suivante"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div><p id="status" class="status" role="status"></p></div></section><p class="footer hint">Sans compte. Traduction Chrome sur cet ordinateur (Chrome récent sur ordinateur). Pour les langues non disponibles, demander la version INT8 à ton enseignant. Les voix dépendent de ton appareil.</p></main>
+<div class="bottom row between"><div class="nav row"><button id="prev" class="icon-only" aria-label="Phrase précédente" title="Phrase précédente"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button id="one">Écouter la phrase</button><button id="phraseHelp" hidden>Traduire la phrase</button><button id="next" class="icon-only" aria-label="Phrase suivante" title="Phrase suivante"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div><p id="status" class="status" role="status"></p></div></section>
+<section class="reader-card assistant" id="assistant" aria-labelledby="assistantTitle">
+<div class="assistant-head row between"><div><h2 id="assistantTitle">Assistant<span class="ai-long"> de compréhension</span></h2><p class="hint assistant-tagline">Il t’aide à comprendre le texte, sans faire le travail à ta place.</p></div><div class="row assistant-head-tools"><button id="aiVoice" class="subtle" aria-pressed="true" title="L’assistant lit ses réponses à voix haute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span id="aiVoiceLabel">Voix : oui</span></button><button id="aiKeyOpen" class="subtle" title="Réglages de l’assistant (enseignant)">⚙ Réglages</button><button id="aiToggle" class="subtle" aria-expanded="true" aria-controls="aiBody">Réduire</button></div></div>
+<div class="assistant-actions row" role="group" aria-label="Aides de l’assistant"><button id="aiExplain" disabled>Expliquer la phrase</button><button id="aiWords" disabled>Mots difficiles</button><button id="aiSummary" disabled>Résumer le texte</button><button id="aiQuiz" disabled>Questions sur le texte</button></div>
+<div id="aiBody" class="assistant-body">
+<p id="aiState" class="status" role="status"></p>
+<div id="aiLog" class="assistant-log" aria-live="polite" aria-label="Réponses de l’assistant"></div>
+<form id="aiForm" class="assistant-form row"><label for="aiInput" class="visually-hidden" id="aiInputLabel">Ma question sur le texte</label><textarea id="aiInput" rows="2" placeholder="Pose ta question sur le texte…" disabled></textarea><button id="aiMic" type="button" class="mic" hidden aria-label="Dicter ma question" title="Dicter ma question"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="aiSend" class="primary" type="submit" disabled>Envoyer</button><button id="aiCancel" type="button" hidden>Arrêter</button></form>
+<p class="hint assistant-note" id="aiNote">Les réponses viennent de Gemini (Google) : le texte et tes questions lui sont envoyés. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.</p>
+</div>
+</section>
+
+<dialog id="aiKeyDialog" aria-labelledby="aiKeyTitle"><div class="row between"><h2 id="aiKeyTitle">Réglages de l’assistant</h2><button id="aiKeyClose">Fermer</button></div>
+<p class="hint" style="margin:.6rem 0">Réservé à l’enseignant. Colle une clé API Gemini créée dans Google AI Studio. Elle est enregistrée seulement dans ce navigateur, sur cet ordinateur : sur un poste partagé, utilise une clé limitée (quota, restriction de site).</p>
+<div class="field"><label for="aiKey">Clé API Google (Gemini)</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:.5rem;border:1px solid var(--border);border-radius:10px;background:var(--paper)"></div>
+<div class="field" style="margin-top:.6rem"><label for="aiModel">Modèle (laisser vide pour le modèle conseillé)</label><input id="aiModel" type="text" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:.5rem;border:1px solid var(--border);border-radius:10px;background:var(--paper)"></div>
+<div class="row" style="margin-top:.8rem"><button id="aiKeySave" class="primary">Enregistrer et vérifier</button><button id="aiKeyRemove">Effacer la clé</button></div><p id="aiKeyStatus" class="status" role="status" style="margin-top:.5rem"></p></dialog>
+<p class="footer hint">Sans compte. Traduction Chrome sur cet ordinateur (Chrome récent sur ordinateur). Pour les langues non disponibles, demander la version INT8 à ton enseignant. Les voix dépendent de ton appareil.</p></main>
 <dialog id="pasteDialog" aria-labelledby="pasteTitle"><div class="row between"><h2 id="pasteTitle">Mon texte</h2><button id="cancelPaste">Fermer</button></div><label for="source" class="hint">Écris ou colle ton cours.</label><textarea id="source"></textarea><div class="row" style="margin-top:.7rem"><button id="apply" class="primary">Lire ce texte</button></div></dialog>
 <dialog id="voiceDialog" aria-labelledby="voiceTitle"><div class="row between"><h2 id="voiceTitle">Voix</h2><button id="closeVoice">Fermer</button></div><div class="field"><label for="lang">Langue de lecture</label><select id="lang"><option value="fr">Français (France)</option><option value="tr">Türkçe</option><option value="ka">ქართული</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option><option value="bs">Bosanski</option><option value="sr">Српски</option></select></div><div class="field"><label for="voice">Voix locale</label><select id="voice"></select></div><p class="hint" id="voiceInfo"></p><p class="hint" style="margin-top:.6rem">Pour un cours en français, garde Français (France). La langue de traduction se choisit dans « Ma langue ».</p></dialog>
 <div id="translationPop" class="translation-pop" role="region" aria-label="Traduction" hidden><div class="row between"><span id="transOriginal" class="trans-original"></span></div><strong id="transValue" class="trans-value" dir="auto" aria-live="polite"></strong><p id="transNote" class="hint"></p><button id="closeTranslation" class="dismiss" aria-label="Fermer la traduction">×</button><button id="translateSentence" hidden>Traduire la phrase</button></div>
@@ -287,4 +307,254 @@ async function translateAll(){
 $('translateAll').onclick=translateAll;$('cancelFull').onclick=()=>{resetFull();status('Traduction annulée.');};
 $('supportLang').addEventListener('change',()=>{invalidatePrep();resetFull();checkEngine();});
 updateSupport();checkEngine();
-</script></body></html>
+</script>
+<script>
+'use strict';
+// Assistant de compréhension : IA en ligne (Gemini pour l'instant), avec la clé API saisie par l'enseignant.
+// Sans clé ni connexion, la lecture, le surlignage et la traduction restent intacts.
+(()=>{
+// Fournisseurs d'IA : un seul pour l'instant (Gemini). Pour en ajouter un, fournir chat() avec la même signature.
+const STORE='ecoute-lis-assistant';
+const PROVIDERS={
+ gemini:{
+  label:'Gemini (Google)',defaultModel:'gemini-3.6-flash',
+  sdk:null,
+  load(){return this.sdk??=import('https://cdn.jsdelivr.net/npm/@google/genai@3.7.0/+esm')},
+  // history : [{role:'user'|'assistant',text}] ; renvoie le texte complet.
+  async chat({key,model,system,history,prompt,schema,signal,onText}){
+   const {GoogleGenAI}=await this.load();
+   const ai=new GoogleGenAI({apiKey:key});
+   const contents=[...history,{role:'user',text:prompt}].map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}));
+   const config={systemInstruction:system,abortSignal:signal};
+   if(schema){config.responseMimeType='application/json';config.responseJsonSchema=schema}
+   let out='';
+   for await(const chunk of await ai.models.generateContentStream({model,contents,config})){const t=chunk.text;if(t){out+=t;onText?.(out)}}
+   return out;
+  },
+  explain(e){const s=e?.status,m=String(e?.message||'');
+   if(s===400&&/api.?key/i.test(m)||s===401||s===403)return 'La clé de l’assistant est refusée. Demande à ton enseignant de la vérifier.';
+   if(s===429)return 'Trop de demandes en même temps. Attends une minute et réessaie.';
+   if(s===404)return 'Le modèle choisi n’existe pas. Vérifie son nom dans les réglages de l’assistant.';
+   if(e instanceof TypeError||/fetch|network/i.test(m))return 'Pas de connexion à Internet : l’assistant ne peut pas répondre.';
+   return null}
+ },
+ // Démonstration publiée dans Claude (artifact) : Claude répond via la capacité « sample », sans clé.
+ claude:{
+  label:'Claude (démonstration)',defaultModel:'',api:null,
+  async available(){if(!globalThis.claude?.use)return false;try{this.api??=await globalThis.claude.use('sample')}catch{this.api=null}return !!this.api},
+  async chat({system,history,prompt,schema,signal,onText}){
+   const msgs=[...history,{role:'user',text:prompt}].map(m=>({role:m.role,content:m.text}));
+   msgs[0]={role:'user',content:system+'\n\n---\n\n'+msgs[0].content};
+   if(schema)msgs[msgs.length-1].content+='\n\nRéponds uniquement avec un objet JSON valide qui suit ce schéma, sans aucun texte autour : '+JSON.stringify(schema);
+   const r=await this.api(msgs,{signal,cache:false,onText:onText?({text})=>{if(text&&!/^Thinking/.test(text))onText(text)}:undefined});
+   return r.text||'';
+  },
+  explain(e){if(e?.code==='rate_limited')return 'Trop de demandes en même temps. Attends une minute et réessaie.';if(e?.code==='not_granted')return 'L’assistant Claude n’est pas autorisé sur cette page.';return null}
+ }
+};
+const MAX_CHARS=12000;
+const A={provider:'gemini',key:'',model:'',chat:null,quiz:null,textAt:null,busy:false,ctrl:null,ready:false,speaking:null};
+const controls=['aiExplain','aiWords','aiSummary','aiQuiz','aiInput','aiSend'];
+const P=()=>PROVIDERS[A.provider];
+
+function setState(s){$('aiState').textContent=s||''}
+function refreshButtons(){for(const id of controls)$(id).disabled=!A.ready||A.busy;$('aiCancel').hidden=!A.busy;document.querySelectorAll('#aiLog .ai-quiz-answer button,#aiLog .ai-quiz-answer textarea').forEach(b=>b.disabled=!A.ready||A.busy)}
+function loadSettings(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');A.key=d.key||'';A.model=d.model||'';A.voice=d.voice!==false}catch{A.voice=true}showVoice()}
+function saveSettings(){try{localStorage.setItem(STORE,JSON.stringify({key:A.key,model:A.model,voice:A.voice}))}catch{}}
+// Voix de l'assistant : lecture automatique des réponses et des questions.
+function showVoice(){$('aiVoice').setAttribute('aria-pressed',String(A.voice));$('aiVoiceLabel').textContent='Voix : '+(A.voice?'oui':'non')}
+$('aiVoice').onclick=()=>{A.voice=!A.voice;if(!A.voice)stopAnswer();showVoice();saveSettings()};
+// Tiroir (tablette, téléphone) : le texte reste visible au-dessus.
+const narrow=matchMedia('(max-width:999.98px)');
+function setOpen(open){$('assistant').classList.toggle('collapsed',!open);document.body.classList.toggle('ai-open',open&&narrow.matches);$('aiToggle').setAttribute('aria-expanded',String(open));$('aiToggle').textContent=open?'Réduire':'Ouvrir'}
+$('aiToggle').onclick=()=>setOpen($('assistant').classList.contains('collapsed'));
+narrow.addEventListener('change',()=>setOpen(!$('assistant').classList.contains('collapsed')));
+setOpen(!narrow.matches);
+// Dictée (Chrome) : l'élève peut répondre à voix haute.
+const SR=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;
+let listening=null;
+function micButton(ta,label){const b=document.createElement('button');b.type='button';b.className='mic';b.setAttribute('aria-label',label);b.title=label;b.innerHTML=$('aiMic').innerHTML;b.onclick=()=>dictate(ta,b);return b}
+function dictate(ta,btn){
+ if(listening){const l=listening;listening=null;l.stop();return}
+ stopAnswer();const r=new SR();r.lang='fr-FR';r.interimResults=true;const base=ta.value?ta.value.replace(/\s*$/u,' '):'';
+ r.onresult=e=>{ta.value=base+[...e.results].map(x=>x[0].transcript).join('')};
+ r.onerror=e=>status(e.error==='not-allowed'?'Micro refusé : autorise le micro dans Chrome.':'Dictée indisponible.');
+ r.onend=()=>{btn.classList.remove('listening');if(listening===r)listening=null;ta.focus({preventScroll:true})};
+ try{r.start();listening=r;btn.classList.add('listening')}catch{status('Dictée indisponible.')}
+}
+if(SR){$('aiMic').hidden=false;$('aiMic').onclick=()=>dictate($('aiInput'),$('aiMic'))}
+const NOTES={gemini:'Les réponses viennent de Gemini (Google) : le texte et tes questions lui sont envoyés. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.',claude:'Démonstration : les réponses viennent de Claude. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.'};
+function checkAssistant(){
+ if(A.key&&A.provider==='claude')A.provider='gemini';
+ A.ready=!!A.key||A.provider==='claude';$('aiNote').textContent=NOTES[A.provider];
+ setState(A.ready?'Assistant prêt ('+P().label+'). Choisis une aide ou pose ta question.':'L’assistant a besoin d’une clé API Gemini. Demande à ton enseignant de l’ajouter avec le bouton « Réglages ».');
+ refreshButtons();
+}
+
+function numberedText(){
+ let out='',cut=false;
+ for(const [i,s] of sentences.entries()){const line=`[${i+1}] ${s.text.trim()}\n`;if(out.length+line.length>MAX_CHARS){cut=true;break}out+=line}
+ return {out:out.trim(),cut};
+}
+function systemPrompt(){const {out,cut}=numberedText();if(cut)setState('Texte long : l’assistant lit seulement le début du texte.');return `Tu es l’assistant de lecture d’Écoute & Lis. Tu aides un élève qui apprend le français (niveau A2 à B1) à comprendre le texte ci-dessous.
+Règles :
+- Réponds toujours en français simple : phrases courtes, mots courants, 6 phrases au maximum.
+- Appuie-toi uniquement sur le texte. Si le texte ne donne pas la réponse, dis-le simplement.
+- Quand tu parles d’un passage, indique le numéro de la phrase entre crochets, par exemple [2].
+- Sois bienveillant et encourageant. Ne fais pas le travail à la place de l’élève : guide-le.
+- N’utilise pas de Markdown (pas d’astérisques, pas de titres).
+
+Texte (chaque phrase est numérotée) :
+${out}`}
+// Une conversation = son historique ; repart de zéro quand le texte change.
+function freshText(){if(A.textAt!==text){A.textAt=text;A.chat=null;A.quiz=null}}
+async function ask({history=[],prompt,schema=null,signal,onText}){
+ const out=await P().chat({key:A.key,model:A.model||P().defaultModel,system:systemPrompt(),history,prompt,schema,signal,onText});
+ history.push({role:'user',text:prompt},{role:'assistant',text:out});
+ return out;
+}
+
+// --- Réglages (enseignant) ---
+$('aiKeyOpen').onclick=()=>{$('aiKey').value=A.key;$('aiModel').value=A.model;$('aiModel').placeholder=P().defaultModel;$('aiKeyStatus').textContent='';$('aiKeyDialog').showModal()};
+$('aiKeyClose').onclick=()=>$('aiKeyDialog').close();
+$('aiKeyRemove').onclick=()=>{A.key='';if(PROVIDERS.claude.api)A.provider='claude';$('aiKey').value='';saveSettings();checkAssistant();$('aiKeyStatus').textContent='Clé effacée de ce navigateur.'};
+$('aiKeySave').onclick=async()=>{
+ const key=$('aiKey').value.trim(),model=$('aiModel').value.trim();if(!key){$('aiKeyStatus').textContent='Colle d’abord une clé.';return}
+ A.key=key;A.model=model;A.provider='gemini';saveSettings();checkAssistant();
+ $('aiKeySave').disabled=true;$('aiKeyStatus').textContent='Clé enregistrée. Vérification…';
+ try{await PROVIDERS.gemini.chat({key,model:model||PROVIDERS.gemini.defaultModel,system:'Réponds seulement : OK',history:[],prompt:'Test',signal:AbortSignal.timeout(30000)});$('aiKeyStatus').textContent='Clé enregistrée et vérifiée : l’assistant fonctionne.'}
+ catch(e){console.warn(e);$('aiKeyStatus').textContent='Clé enregistrée, mais le test a échoué : '+(PROVIDERS.gemini.explain(e)||'erreur inconnue.')}
+ finally{$('aiKeySave').disabled=false}
+};
+
+// --- Affichage des messages ---
+function cleanAnswer(t){return t.replace(/\*\*?|__|^#+\s*/gmu,'').replace(/^\s*[-•]\s+/gmu,'– ').trim()}
+function addMessage(kind,label,content=''){
+ const m=document.createElement('div');m.className='ai-msg '+kind;
+ const l=document.createElement('span');l.className='ai-label';l.textContent=label;
+ const b=document.createElement('div');b.className='ai-body';b.textContent=content;
+ m.append(l,b);$('aiLog').append(m);keepVisible(m);return m;
+}
+function goToSentence(n){
+ const i=n-1;if(!sentences[i])return;
+ if(!$('fullTranslation').hidden)showOriginal();
+ stop();active=i;updateHighlight(true);status('Phrase '+n+' sélectionnée.');
+}
+function toolButton(m,label,fn){let t=m.querySelector('.ai-tools');if(!t){t=document.createElement('div');t.className='ai-tools';m.append(t)}const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;t.append(b);return b}
+function finishMessage(m,answer,speakNow=false){
+ const spoken=cleanAnswer(answer).replace(/(phrases?\s*)\[(\d+)\]/giu,'$1$2').replace(/\[(\d+)\]/gu,'(phrase $1)');
+ const body=m.querySelector('.ai-body');body.replaceChildren();body.dataset.plain=spoken;
+ for(const x of spoken.matchAll(/\s+|[^\s]+/gu)){if(/^\s+$/u.test(x[0])){body.append(document.createTextNode(x[0]));continue}const w=document.createElement('span');w.className='ai-word';w.textContent=x[0];w.dataset.start=x.index;w.dataset.end=x.index+x[0].length;body.append(w)}
+ toolButton(m,'Écouter',e=>A.speaking?.m===m?stopAnswer():speakAnswer(m)).classList.add('ai-listen');
+ if(engineReady($('supportLang').value))toolButton(m,'Traduire',()=>translateAnswer(m));
+ const cited=[...new Set([...answer.matchAll(/\[(\d+)\]/gu)].map(x=>Number(x[1])).filter(n=>sentences[n-1]))].slice(0,4);
+ for(const n of cited)toolButton(m,'Voir la phrase '+n,()=>goToSentence(n));
+ if(speakNow&&A.voice)try{speakAnswer(m,true)}catch(e){console.warn(e)}
+}
+function stopAnswer(){if(A.speaking){A.speaking=null;synth?.cancel()}}
+function keepVisible(el){const log=$('aiLog'),a=el.getBoundingClientRect(),b=log.getBoundingClientRect();if(a.bottom>b.bottom)log.scrollTop+=a.bottom-b.bottom+8;else if(a.top<b.top)log.scrollTop-=b.top-a.top+8}
+function speakAnswer(m,auto=false){
+ const body=m.querySelector('.ai-body'),t=body.dataset.plain;const v=voices.find(v=>v.voiceURI===$('voice').value);
+ if(!synth||!v||!t){if(!auto)status('Voix indisponible.');return}
+ stop();
+ const words=[...body.querySelectorAll('.ai-word')];const listen=m.querySelector('.ai-listen');
+ const clear=()=>words.forEach(w=>w.classList.remove('ai-now'));
+ const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=Number($('rate').value);const S={u,m};A.speaking=S;
+ m.classList.add('speaking');if(listen)listen.textContent='Arrêter';keepVisible(m);
+ u.onboundary=e=>{if(A.speaking!==S||(e.name&&e.name!=='word'))return;clear();const w=words.find(w=>e.charIndex<Number(w.dataset.end));if(w){w.classList.add('ai-now');keepVisible(w)}};
+ u.onend=u.onerror=()=>{clear();m.classList.remove('speaking');if(listen)listen.textContent='Écouter';if(A.speaking===S)A.speaking=null};
+ synth.speak(u);
+}
+async function translateAnswer(m){
+ const lang=$('supportLang').value,body=m.querySelector('.ai-body');if(!engineReady(lang)||m.querySelector('.ai-translation'))return;
+ const out=document.createElement('span');out.className='ai-translation';out.lang=lang;out.dir='auto';out.textContent='Traduction…';m.querySelector('.ai-tools').before(out);
+ try{const parts=[];for(const chunk of chunksOf(body.dataset.plain))parts.push((await lookup(chunk,lang,true)).value);out.textContent=parts.join(' ')}
+ catch(e){console.warn(e);out.textContent='Traduction impossible pour le moment.'}
+}
+function errorMessage(e,aborted){
+ if(aborted||e?.name==='AbortError')return 'Réponse arrêtée.';
+ return P().explain(e)||'L’assistant n’a pas pu répondre. Réessaie.';
+}
+
+// --- Requêtes ---
+async function task(job){
+ if(A.busy||!A.ready)return;
+ A.busy=true;A.ctrl=new AbortController();refreshButtons();freshText();stopAnswer();setOpen(true);
+ try{await job(A.ctrl.signal)}
+ catch(e){console.warn(e);addMessage('bot error','Assistant',errorMessage(e,A.ctrl?.signal.aborted))}
+ finally{A.busy=false;A.ctrl=null;refreshButtons()}
+}
+async function streamInto(history,prompt,signal){
+ const m=addMessage('bot','Assistant','…');const body=m.querySelector('.ai-body');let out='';
+ try{out=await ask({history,prompt,signal,onText:t=>{out=t;body.textContent=cleanAnswer(t)}})}
+ catch(e){if(out)finishMessage(m,out+' …');else m.remove();throw e}
+ finishMessage(m,out||'Je n’ai pas de réponse.',true);return out;
+}
+async function oneShot(prompt,userLabel){
+ await task(async signal=>{
+  addMessage('user','Moi',userLabel);
+  await streamInto([],prompt,signal);
+ });
+}
+function currentSentence(){const i=Math.min(active,sentences.length-1);return {n:i+1,t:sentences[i]?.text.trim()||''}}
+
+$('aiExplain').onclick=()=>{const {n,t}=currentSentence();if(!t)return;oneShot(`Explique la phrase [${n}] avec des mots plus simples : « ${t} ». Puis dis en une phrase ce qu’elle apporte au texte.`,`Explique-moi la phrase ${n} : « ${t} »`)};
+$('aiWords').onclick=()=>{const {n,t}=currentSentence();if(!t)return;oneShot(`Dans la phrase [${n}] « ${t} », choisis au maximum 4 mots ou expressions difficiles pour un élève qui apprend le français. Pour chacun, écris une ligne : le mot, un tiret, une explication très simple avec un exemple court.`,`Quels sont les mots difficiles de la phrase ${n} ?`)};
+$('aiSummary').onclick=()=>oneShot('Résume le texte en 3 phrases très simples. Après chaque idée, indique le numéro de la phrase d’où elle vient.','Résume-moi le texte.');
+$('aiForm').onsubmit=e=>{e.preventDefault();const q=$('aiInput').value.trim();if(!q)return;
+ task(async signal=>{addMessage('user','Moi',q);$('aiInput').value='';
+  A.chat??=[];
+  await streamInto(A.chat,`Question de l’élève : ${q}`,signal)});
+};
+$('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aiForm').requestSubmit()}});
+$('aiCancel').onclick=()=>A.ctrl?.abort();
+
+// --- Questions de compréhension ---
+const quizSchema={type:'object',properties:{questions:{type:'array',items:{type:'object',properties:{question:{type:'string'},phrase:{type:'integer'}},required:['question','phrase']}}},required:['questions']};
+const feedbackSchema={type:'object',properties:{verdict:{type:'string',enum:['juste','presque','pas encore']},message:{type:'string'}},required:['verdict','message']};
+function parseJSON(t){try{return JSON.parse(t)}catch{const m=t.match(/\{[\s\S]*\}/u);if(m)try{return JSON.parse(m[0])}catch{}}return null}
+
+$('aiQuiz').onclick=()=>task(async signal=>{
+ addMessage('user','Moi','Pose-moi des questions sur le texte.');
+ const history=[];
+ const raw=await ask({history,signal,schema:quizSchema,prompt:'Prépare 3 questions de compréhension sur le texte, de la plus facile à la plus difficile. Les questions sont courtes et simples. Pour chaque question, donne le numéro de la phrase qui contient la réponse. Ne donne pas les réponses.'});
+ const qs=(parseJSON(raw)?.questions||[]).slice(0,3).filter(q=>q?.question).map(q=>({question:String(q.question).trim(),phrase:sentences[q.phrase-1]?Number(q.phrase):0}));
+ if(!qs.length)throw Error('Questions illisibles');
+ A.quiz={history,qs,index:0,tries:0};askQuestion();
+});
+function askQuestion(){
+ const Q=A.quiz,q=Q.qs[Q.index];Q.tries=0;
+ const m=addMessage('bot','Question '+(Q.index+1)+' / '+Q.qs.length,q.question);finishMessage(m,q.question,true);
+ m.querySelectorAll('.ai-tools button').forEach(b=>{if(b.textContent.startsWith('Voir'))b.remove()});
+ const box=document.createElement('div');box.className='ai-quiz-answer';
+ const id='aiAnswer'+Date.now();const label=document.createElement('label');label.className='visually-hidden';label.htmlFor=id;label.textContent='Ma réponse à la question '+(Q.index+1);
+ const ta=document.createElement('textarea');ta.id=id;ta.rows=1;ta.placeholder='Ma réponse…';
+ const send=document.createElement('button');send.type='button';send.className='primary';send.textContent='Répondre';
+ box.append(label,ta);if(SR)box.append(micButton(ta,'Répondre à voix haute'));box.append(send);m.append(box);keepVisible(box);
+ if(q.phrase)toolButton(m,'Un indice',()=>{goToSentence(q.phrase);speak(sentences[q.phrase-1].text,'sentence',q.phrase-1);status('Indice : relis la phrase '+q.phrase+'.')});
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send.click()}});
+ send.onclick=()=>{const ans=ta.value.trim();if(!ans||A.quiz!==Q)return;answer(Q,q,ans,box)};
+ refreshButtons();ta.focus({preventScroll:true});
+}
+function answer(Q,q,ans,box){task(async signal=>{
+ addMessage('user','Moi',ans);Q.tries++;
+ const where=q.phrase?` La réponse se trouve dans la phrase [${q.phrase}].`:'';
+ if(A.quiz!==Q)throw Error('Le texte a changé : relance les questions.');
+ const raw=await ask({history:Q.history,signal,schema:feedbackSchema,prompt:`Question : ${q.question}${where}\nRéponse de l’élève : ${ans}\nÉvalue la réponse de l’élève (juste, presque ou pas encore). Si elle n’est pas juste, ne donne pas la bonne réponse : donne un indice court et invite l’élève à relire la phrase. Message de 2 phrases au maximum, encourageant.`});
+ const f=parseJSON(raw)||{verdict:'presque',message:raw};
+ const ok=f.verdict==='juste';
+ const m=addMessage('bot',ok?'Bravo !':f.verdict==='presque'?'Presque !':'Pas encore','');finishMessage(m,String(f.message||''),true);
+ if(ok){box.remove();if(Q.index+1<Q.qs.length)toolButton(m,'Question suivante',e=>{e.target.disabled=true;if(A.quiz===Q){Q.index++;askQuestion()}});else toolButton(m,'Nouvelles questions',()=>$('aiQuiz').click())}
+ else{box.querySelector('textarea').value='';if(Q.tries>=2)toolButton(m,'Voir la réponse',e=>{e.target.disabled=true;box.remove();solution(Q,q)})}
+})}
+function solution(Q,q){task(async signal=>{
+ const out=await streamInto(Q.history,`Donne la bonne réponse à la question « ${q.question} » en une phrase simple, puis indique où elle se trouve dans le texte.`,signal);
+ const m=$('aiLog').lastElementChild;
+ if(out&&Q.index+1<Q.qs.length)toolButton(m,'Question suivante',e=>{e.target.disabled=true;if(A.quiz===Q){Q.index++;askQuestion()}});
+})}
+
+loadSettings();checkAssistant();
+if(!A.key)PROVIDERS.claude.available().then(ok=>{if(ok&&!A.key){A.provider='claude';checkAssistant()}});
+})();
+</script>
+</body></html>
