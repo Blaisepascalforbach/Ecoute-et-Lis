@@ -41,13 +41,19 @@ body[data-theme=sage]{--bg:#dce7e1;--paper:#e7f0eb;--ink:#20302d;--sub:#435b50;-
 <div class="reading"><p class="hint" style="margin-bottom:1.35rem" id="readhint">Clique sur un mot pour l’écouter.</p><div id="fullProgress" hidden><span id="fullMessage" role="status"></span><progress id="fullMeter" value="0" max="1" aria-label="Progression de la traduction"></progress></div><div id="fullTranslation" class="reading-text" tabindex="0" role="region" aria-label="Traduction intégrale" hidden></div><div id="reader" class="reading-text" tabindex="0" role="region" aria-label="Texte à lire" aria-describedby="readhint" data-follow="word" dir="auto"></div><div class="select-action" id="selectionBox" hidden><button id="selection"><svg aria-hidden="true"><use href="#i-voice"/></svg> Écouter</button> <button id="translateSelection" hidden>Traduire</button></div></div>
 <div class="bottom row between"><div class="nav row"><button id="prev" class="icon-only" aria-label="Phrase précédente" title="Phrase précédente"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button id="one">Écouter la phrase</button><button id="phraseHelp" hidden>Traduire la phrase</button><button id="next" class="icon-only" aria-label="Phrase suivante" title="Phrase suivante"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div><p id="status" class="status" role="status"></p></div></section>
 <section class="reader-card assistant" id="assistant" aria-labelledby="assistantTitle">
-<div class="assistant-head row between"><div><h2 id="assistantTitle">Assistant de compréhension</h2><p class="hint">Il t’aide à comprendre le texte, sans faire le travail à ta place.</p></div><button id="aiEnable" hidden>Activer l’assistant</button></div>
+<div class="assistant-head row between"><div><h2 id="assistantTitle">Assistant de compréhension</h2><p class="hint">Il t’aide à comprendre le texte, sans faire le travail à ta place.</p></div><button id="aiKeyOpen" class="subtle" title="Réglages de l’assistant (enseignant)">⚙ Réglages</button></div>
 <p id="aiState" class="status" role="status"></p>
 <div class="assistant-actions row" role="group" aria-label="Aides de l’assistant"><button id="aiExplain" disabled>Expliquer la phrase</button><button id="aiWords" disabled>Mots difficiles</button><button id="aiSummary" disabled>Résumer le texte</button><button id="aiQuiz" disabled>Questions sur le texte</button></div>
 <div id="aiLog" class="assistant-log" aria-live="polite" aria-label="Réponses de l’assistant"></div>
 <form id="aiForm" class="assistant-form row"><label for="aiInput" class="visually-hidden" id="aiInputLabel">Ma question sur le texte</label><textarea id="aiInput" rows="2" placeholder="Pose ta question sur le texte…" disabled></textarea><button id="aiSend" class="primary" type="submit" disabled>Envoyer</button><button id="aiCancel" type="button" hidden>Arrêter</button></form>
-<p class="hint assistant-note">Les réponses sont produites par une IA sur cet ordinateur : elles peuvent contenir des erreurs. Le texte ne quitte pas l’appareil.</p>
+<p class="hint assistant-note">Les réponses viennent de Gemini (Google) : le texte et tes questions lui sont envoyés. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.</p>
 </section>
+
+<dialog id="aiKeyDialog" aria-labelledby="aiKeyTitle"><div class="row between"><h2 id="aiKeyTitle">Réglages de l’assistant</h2><button id="aiKeyClose">Fermer</button></div>
+<p class="hint" style="margin:.6rem 0">Réservé à l’enseignant. Colle une clé API Gemini créée dans Google AI Studio. Elle est enregistrée seulement dans ce navigateur, sur cet ordinateur : sur un poste partagé, utilise une clé limitée (quota, restriction de site).</p>
+<div class="field"><label for="aiKey">Clé API Google (Gemini)</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:.5rem;border:1px solid var(--border);border-radius:10px;background:var(--paper)"></div>
+<div class="field" style="margin-top:.6rem"><label for="aiModel">Modèle (laisser vide pour le modèle conseillé)</label><input id="aiModel" type="text" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:.5rem;border:1px solid var(--border);border-radius:10px;background:var(--paper)"></div>
+<div class="row" style="margin-top:.8rem"><button id="aiKeySave" class="primary">Enregistrer et vérifier</button><button id="aiKeyRemove">Effacer la clé</button></div><p id="aiKeyStatus" class="status" role="status" style="margin-top:.5rem"></p></dialog>
 <p class="footer hint">Sans compte. Traduction Chrome sur cet ordinateur (Chrome récent sur ordinateur). Pour les langues non disponibles, demander la version INT8 à ton enseignant. Les voix dépendent de ton appareil.</p></main>
 <dialog id="pasteDialog" aria-labelledby="pasteTitle"><div class="row between"><h2 id="pasteTitle">Mon texte</h2><button id="cancelPaste">Fermer</button></div><label for="source" class="hint">Écris ou colle ton cours.</label><textarea id="source"></textarea><div class="row" style="margin-top:.7rem"><button id="apply" class="primary">Lire ce texte</button></div></dialog>
 <dialog id="voiceDialog" aria-labelledby="voiceTitle"><div class="row between"><h2 id="voiceTitle">Voix</h2><button id="closeVoice">Fermer</button></div><div class="field"><label for="lang">Langue de lecture</label><select id="lang"><option value="fr">Français (France)</option><option value="tr">Türkçe</option><option value="ka">ქართული</option><option value="ps">پښتو</option><option value="ar">العربية</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option><option value="bs">Bosanski</option><option value="sr">Српски</option></select></div><div class="field"><label for="voice">Voix locale</label><select id="voice"></select></div><p class="hint" id="voiceInfo"></p><p class="hint" style="margin-top:.6rem">Pour un cours en français, garde Français (France). La langue de traduction se choisit dans « Ma langue ».</p></dialog>
@@ -300,26 +306,47 @@ updateSupport();checkEngine();
 </script>
 <script>
 'use strict';
-// Assistant de compréhension : IA intégrée de Chrome (Prompt API, modèle sur l'appareil).
-// Aucun texte n'est envoyé à un serveur. Sans IA disponible, la lecture et la traduction restent intactes.
+// Assistant de compréhension : IA en ligne (Gemini pour l'instant), avec la clé API saisie par l'enseignant.
+// Sans clé ni connexion, la lecture, le surlignage et la traduction restent intacts.
 (()=>{
-const LM=()=>globalThis.LanguageModel;
-const langOpts={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]};
+// Fournisseurs d'IA : un seul pour l'instant (Gemini). Pour en ajouter un, fournir chat() avec la même signature.
+const STORE='ecoute-lis-assistant';
+const PROVIDERS={
+ gemini:{
+  label:'Gemini (Google)',defaultModel:'gemini-3.6-flash',
+  sdk:null,
+  load(){return this.sdk??=import('https://cdn.jsdelivr.net/npm/@google/genai@3.7.0/+esm')},
+  // history : [{role:'user'|'assistant',text}] ; renvoie le texte complet.
+  async chat({key,model,system,history,prompt,schema,signal,onText}){
+   const {GoogleGenAI}=await this.load();
+   const ai=new GoogleGenAI({apiKey:key});
+   const contents=[...history,{role:'user',text:prompt}].map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}));
+   const config={systemInstruction:system,abortSignal:signal};
+   if(schema){config.responseMimeType='application/json';config.responseJsonSchema=schema}
+   let out='';
+   for await(const chunk of await ai.models.generateContentStream({model,contents,config})){const t=chunk.text;if(t){out+=t;onText?.(out)}}
+   return out;
+  },
+  explain(e){const s=e?.status,m=String(e?.message||'');
+   if(s===400&&/api.?key/i.test(m)||s===401||s===403)return 'La clé de l’assistant est refusée. Demande à ton enseignant de la vérifier.';
+   if(s===429)return 'Trop de demandes en même temps. Attends une minute et réessaie.';
+   if(s===404)return 'Le modèle choisi n’existe pas. Vérifie son nom dans les réglages de l’assistant.';
+   if(e instanceof TypeError||/fetch|network/i.test(m))return 'Pas de connexion à Internet : l’assistant ne peut pas répondre.';
+   return null}
+ }
+};
 const MAX_CHARS=12000;
-const A={base:null,baseText:null,chat:null,quiz:null,busy:false,ctrl:null,ready:false,speaking:null};
+const A={provider:'gemini',key:'',model:'',chat:null,quiz:null,textAt:null,busy:false,ctrl:null,ready:false,speaking:null};
 const controls=['aiExplain','aiWords','aiSummary','aiQuiz','aiInput','aiSend'];
+const P=()=>PROVIDERS[A.provider];
 
 function setState(s){$('aiState').textContent=s||''}
 function refreshButtons(){for(const id of controls)$(id).disabled=!A.ready||A.busy;$('aiCancel').hidden=!A.busy;document.querySelectorAll('#aiLog .ai-quiz-answer button,#aiLog .ai-quiz-answer textarea').forEach(b=>b.disabled=!A.ready||A.busy)}
-
-async function checkAssistant(){
- if(!LM()){A.ready=false;setState('L’assistant demande l’IA intégrée de Chrome (Chrome 148 ou plus récent, sur ordinateur). La lecture et la traduction restent disponibles.');refreshButtons();return}
- let a='unavailable';
- try{a=await LM().availability(langOpts)}catch(e){console.warn(e)}
- $('aiEnable').hidden=true;
- if(a==='available'){A.ready=true;setState('Assistant prêt. Choisis une aide ou pose ta question.')}
- else if(a==='downloadable'||a==='downloading'){A.ready=false;$('aiEnable').hidden=false;setState(a==='downloading'?'Le modèle de Chrome se télécharge…':'Première utilisation : Chrome doit télécharger son modèle d’IA (une seule fois, plusieurs Go).')}
- else{A.ready=false;setState('Cet ordinateur ne peut pas faire fonctionner l’IA de Chrome (mémoire, carte graphique ou espace disque insuffisants). La lecture et la traduction restent disponibles.')}
+function loadSettings(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');if(PROVIDERS[d.provider])A.provider=d.provider;A.key=d.key||'';A.model=d.model||''}catch{}}
+function saveSettings(){try{localStorage.setItem(STORE,JSON.stringify({provider:A.provider,key:A.key,model:A.model}))}catch{}}
+function checkAssistant(){
+ A.ready=!!A.key;
+ setState(A.ready?'Assistant prêt ('+P().label+'). Choisis une aide ou pose ta question.':'L’assistant a besoin d’une clé API Gemini. Demande à ton enseignant de l’ajouter avec le bouton « Réglages ».');
  refreshButtons();
 }
 
@@ -328,7 +355,7 @@ function numberedText(){
  for(const [i,s] of sentences.entries()){const line=`[${i+1}] ${s.text.trim()}\n`;if(out.length+line.length>MAX_CHARS){cut=true;break}out+=line}
  return {out:out.trim(),cut};
 }
-function systemPrompt(body){return `Tu es l’assistant de lecture d’Écoute & Lis. Tu aides un élève qui apprend le français (niveau A2 à B1) à comprendre le texte ci-dessous.
+function systemPrompt(){const {out,cut}=numberedText();if(cut)setState('Texte long : l’assistant lit seulement le début du texte.');return `Tu es l’assistant de lecture d’Écoute & Lis. Tu aides un élève qui apprend le français (niveau A2 à B1) à comprendre le texte ci-dessous.
 Règles :
 - Réponds toujours en français simple : phrases courtes, mots courants, 6 phrases au maximum.
 - Appuie-toi uniquement sur le texte. Si le texte ne donne pas la réponse, dis-le simplement.
@@ -337,24 +364,26 @@ Règles :
 - N’utilise pas de Markdown (pas d’astérisques, pas de titres).
 
 Texte (chaque phrase est numérotée) :
-${body}`}
-
-async function baseSession(monitor){
- if(A.base&&A.baseText===text)return A.base;
- for(const s of [A.base,A.chat,A.quiz?.session])try{s?.destroy()}catch{}
- A.base=A.chat=A.quiz=null;
- const {out,cut}=numberedText();
- if(cut)setState('Texte long : l’assistant lit seulement le début du texte.');
- A.base=await LM().create({...langOpts,initialPrompts:[{role:'system',content:systemPrompt(out)}],...(monitor?{monitor}:{})});
- A.baseText=text;
- return A.base;
+${out}`}
+// Une conversation = son historique ; repart de zéro quand le texte change.
+function freshText(){if(A.textAt!==text){A.textAt=text;A.chat=null;A.quiz=null}}
+async function ask({history=[],prompt,schema=null,signal,onText}){
+ const out=await P().chat({key:A.key,model:A.model||P().defaultModel,system:systemPrompt(),history,prompt,schema,signal,onText});
+ history.push({role:'user',text:prompt},{role:'assistant',text:out});
+ return out;
 }
 
-$('aiEnable').onclick=async()=>{
- $('aiEnable').disabled=true;setState('Téléchargement du modèle de Chrome : 0 %');
- try{await baseSession(m=>m.addEventListener('downloadprogress',e=>setState('Téléchargement du modèle de Chrome : '+Math.round(e.loaded*100)+' %')));$('aiEnable').hidden=true;A.ready=true;setState('Assistant prêt. Choisis une aide ou pose ta question.')}
- catch(e){console.warn(e);setState('Le téléchargement n’a pas abouti. Vérifie la connexion et l’espace disque, puis réessaie.')}
- finally{$('aiEnable').disabled=false;refreshButtons()}
+// --- Réglages (enseignant) ---
+$('aiKeyOpen').onclick=()=>{$('aiKey').value=A.key;$('aiModel').value=A.model;$('aiModel').placeholder=P().defaultModel;$('aiKeyStatus').textContent='';$('aiKeyDialog').showModal()};
+$('aiKeyClose').onclick=()=>$('aiKeyDialog').close();
+$('aiKeyRemove').onclick=()=>{A.key='';$('aiKey').value='';saveSettings();checkAssistant();$('aiKeyStatus').textContent='Clé effacée de ce navigateur.'};
+$('aiKeySave').onclick=async()=>{
+ const key=$('aiKey').value.trim(),model=$('aiModel').value.trim();if(!key){$('aiKeyStatus').textContent='Colle d’abord une clé.';return}
+ A.key=key;A.model=model;saveSettings();checkAssistant();
+ $('aiKeySave').disabled=true;$('aiKeyStatus').textContent='Clé enregistrée. Vérification…';
+ try{await P().chat({key,model:model||P().defaultModel,system:'Réponds seulement : OK',history:[],prompt:'Test',signal:AbortSignal.timeout(30000)});$('aiKeyStatus').textContent='Clé enregistrée et vérifiée : l’assistant fonctionne.'}
+ catch(e){console.warn(e);$('aiKeyStatus').textContent='Clé enregistrée, mais le test a échoué : '+(P().explain(e)||'erreur inconnue.')}
+ finally{$('aiKeySave').disabled=false}
 };
 
 // --- Affichage des messages ---
@@ -396,31 +425,29 @@ async function translateAnswer(m){
  try{const parts=[];for(const chunk of chunksOf(body.dataset.plain))parts.push((await lookup(chunk,lang,true)).value);out.textContent=parts.join(' ')}
  catch(e){console.warn(e);out.textContent='Traduction impossible pour le moment.'}
 }
-function errorMessage(e){
- if(e?.name==='AbortError')return 'Réponse arrêtée.';
- if(e?.name==='QuotaExceededError')return 'Le texte est trop long pour l’assistant. Colle un passage plus court.';
- return 'L’assistant n’a pas pu répondre. Réessaie.';
+function errorMessage(e,aborted){
+ if(aborted||e?.name==='AbortError')return 'Réponse arrêtée.';
+ return P().explain(e)||'L’assistant n’a pas pu répondre. Réessaie.';
 }
 
 // --- Requêtes ---
 async function task(job){
  if(A.busy||!A.ready)return;
- A.busy=true;A.ctrl=new AbortController();refreshButtons();
+ A.busy=true;A.ctrl=new AbortController();refreshButtons();freshText();
  try{await job(A.ctrl.signal)}
- catch(e){console.warn(e);addMessage('bot error','Assistant',errorMessage(e))}
+ catch(e){console.warn(e);addMessage('bot error','Assistant',errorMessage(e,A.ctrl?.signal.aborted))}
  finally{A.busy=false;A.ctrl=null;refreshButtons()}
 }
-async function streamInto(session,prompt,signal){
+async function streamInto(history,prompt,signal){
  const m=addMessage('bot','Assistant','…');const body=m.querySelector('.ai-body');let out='';
- try{for await(const chunk of session.promptStreaming(prompt,{signal})){out+=chunk;body.textContent=cleanAnswer(out)}}
+ try{out=await ask({history,prompt,signal,onText:t=>{out=t;body.textContent=cleanAnswer(t)}})}
  catch(e){if(out)finishMessage(m,out+' …');else m.remove();throw e}
  finishMessage(m,out||'Je n’ai pas de réponse.');return out;
 }
 async function oneShot(prompt,userLabel){
  await task(async signal=>{
   addMessage('user','Moi',userLabel);
-  const base=await baseSession();const s=await base.clone({signal});
-  try{await streamInto(s,prompt,signal)}finally{s.destroy()}
+  await streamInto([],prompt,signal);
  });
 }
 function currentSentence(){const i=Math.min(active,sentences.length-1);return {n:i+1,t:sentences[i]?.text.trim()||''}}
@@ -430,25 +457,24 @@ $('aiWords').onclick=()=>{const {n,t}=currentSentence();if(!t)return;oneShot(`Da
 $('aiSummary').onclick=()=>oneShot('Résume le texte en 3 phrases très simples. Après chaque idée, indique le numéro de la phrase d’où elle vient.','Résume-moi le texte.');
 $('aiForm').onsubmit=e=>{e.preventDefault();const q=$('aiInput').value.trim();if(!q)return;
  task(async signal=>{addMessage('user','Moi',q);$('aiInput').value='';
-  const base=await baseSession();if(!A.chat)A.chat=await base.clone({signal});
+  A.chat??=[];
   await streamInto(A.chat,`Question de l’élève : ${q}`,signal)});
 };
 $('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aiForm').requestSubmit()}});
 $('aiCancel').onclick=()=>A.ctrl?.abort();
 
 // --- Questions de compréhension ---
-const quizSchema={type:'object',properties:{questions:{type:'array',minItems:3,maxItems:3,items:{type:'object',properties:{question:{type:'string'},phrase:{type:'integer'}},required:['question','phrase']}}},required:['questions']};
+const quizSchema={type:'object',properties:{questions:{type:'array',items:{type:'object',properties:{question:{type:'string'},phrase:{type:'integer'}},required:['question','phrase']}}},required:['questions']};
 const feedbackSchema={type:'object',properties:{verdict:{type:'string',enum:['juste','presque','pas encore']},message:{type:'string'}},required:['verdict','message']};
 function parseJSON(t){try{return JSON.parse(t)}catch{const m=t.match(/\{[\s\S]*\}/u);if(m)try{return JSON.parse(m[0])}catch{}}return null}
 
 $('aiQuiz').onclick=()=>task(async signal=>{
  addMessage('user','Moi','Pose-moi des questions sur le texte.');
- const base=await baseSession();try{A.quiz?.session.destroy()}catch{}
- const session=await base.clone({signal});
- const raw=await session.prompt('Prépare 3 questions de compréhension sur le texte, de la plus facile à la plus difficile. Les questions sont courtes et simples. Pour chaque question, donne le numéro de la phrase qui contient la réponse. Ne donne pas les réponses. Réponds en JSON.',{signal,responseConstraint:quizSchema});
- const qs=(parseJSON(raw)?.questions||[]).filter(q=>q?.question).map(q=>({question:String(q.question).trim(),phrase:sentences[q.phrase-1]?Number(q.phrase):0}));
- if(!qs.length){session.destroy();throw Error('Questions illisibles')}
- A.quiz={session,qs,index:0,tries:0};askQuestion();
+ const history=[];
+ const raw=await ask({history,signal,schema:quizSchema,prompt:'Prépare 3 questions de compréhension sur le texte, de la plus facile à la plus difficile. Les questions sont courtes et simples. Pour chaque question, donne le numéro de la phrase qui contient la réponse. Ne donne pas les réponses.'});
+ const qs=(parseJSON(raw)?.questions||[]).slice(0,3).filter(q=>q?.question).map(q=>({question:String(q.question).trim(),phrase:sentences[q.phrase-1]?Number(q.phrase):0}));
+ if(!qs.length)throw Error('Questions illisibles');
+ A.quiz={history,qs,index:0,tries:0};askQuestion();
 });
 function askQuestion(){
  const Q=A.quiz,q=Q.qs[Q.index];Q.tries=0;
@@ -467,7 +493,8 @@ function askQuestion(){
 function answer(Q,q,ans,box){task(async signal=>{
  addMessage('user','Moi',ans);Q.tries++;
  const where=q.phrase?` La réponse se trouve dans la phrase [${q.phrase}].`:'';
- const raw=await Q.session.prompt(`Question : ${q.question}${where}\nRéponse de l’élève : ${ans}\nÉvalue la réponse de l’élève (juste, presque ou pas encore). Si elle n’est pas juste, ne donne pas la bonne réponse : donne un indice court et invite l’élève à relire la phrase. Message de 2 phrases au maximum, encourageant. Réponds en JSON.`,{signal,responseConstraint:feedbackSchema});
+ if(A.quiz!==Q)throw Error('Le texte a changé : relance les questions.');
+ const raw=await ask({history:Q.history,signal,schema:feedbackSchema,prompt:`Question : ${q.question}${where}\nRéponse de l’élève : ${ans}\nÉvalue la réponse de l’élève (juste, presque ou pas encore). Si elle n’est pas juste, ne donne pas la bonne réponse : donne un indice court et invite l’élève à relire la phrase. Message de 2 phrases au maximum, encourageant.`});
  const f=parseJSON(raw)||{verdict:'presque',message:raw};
  const ok=f.verdict==='juste';
  const m=addMessage('bot',ok?'Bravo !':f.verdict==='presque'?'Presque !':'Pas encore','');finishMessage(m,String(f.message||''));
@@ -475,12 +502,12 @@ function answer(Q,q,ans,box){task(async signal=>{
  else{box.querySelector('textarea').value='';if(Q.tries>=2)toolButton(m,'Voir la réponse',e=>{e.target.disabled=true;box.remove();solution(Q,q)})}
 })}
 function solution(Q,q){task(async signal=>{
- const out=await streamInto(Q.session,`Donne la bonne réponse à la question « ${q.question} » en une phrase simple, puis indique où elle se trouve dans le texte.`,signal);
+ const out=await streamInto(Q.history,`Donne la bonne réponse à la question « ${q.question} » en une phrase simple, puis indique où elle se trouve dans le texte.`,signal);
  const m=$('aiLog').lastElementChild;
  if(out&&Q.index+1<Q.qs.length)toolButton(m,'Question suivante',e=>{e.target.disabled=true;if(A.quiz===Q){Q.index++;askQuestion()}});
 })}
 
-checkAssistant();
+loadSettings();checkAssistant();
 })();
 </script>
 </body></html>

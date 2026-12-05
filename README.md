@@ -15,7 +15,7 @@ Pour un Mac déjà configuré, conserver les dossiers existants et l’environne
 
 La version web autonome ajoute un assistant sous le texte : « Expliquer la phrase », « Mots difficiles », « Résumer le texte », « Questions sur le texte » (trois questions, correction bienveillante, indice qui relit la phrase, réponse après deux essais) et une question libre. Chaque réponse peut être écoutée avec surlignage mot à mot, traduite dans « Ma langue », et renvoie aux phrases du texte (« Voir la phrase 2 »).
 
-L’assistant utilise l’IA intégrée de Chrome (Prompt API, Chrome 148 ou plus récent sur ordinateur) : le modèle tourne sur l’appareil, aucun texte n’est envoyé, aucune clé ni abonnement. Il demande un ordinateur assez puissant (16 Go de RAM et 4 cœurs, ou carte graphique avec plus de 4 Go, et 22 Go libres) et un téléchargement unique du modèle. Sur un poste qui ne convient pas, un message l’indique et la lecture, le surlignage et la traduction restent disponibles. Les réponses de l’IA peuvent contenir des erreurs.
+L’assistant utilise pour l’instant l’API Gemini de Google (modèle conseillé `gemini-3.6-flash`, modifiable). L’enseignant colle une clé API créée dans Google AI Studio via « ⚙ Réglages » de l’assistant : elle est vérifiée puis enregistrée seulement dans le navigateur de cet ordinateur. Le texte et les questions des élèves sont envoyés à Google : utiliser seulement des textes non personnels, et une clé limitée (quota, restriction de site) sur un poste partagé. Sans clé ni connexion, la lecture, le surlignage et la traduction restent disponibles. Les réponses de l’IA peuvent contenir des erreurs. Le fournisseur est isolé dans l’objet `PROVIDERS` du script : on pourra ajouter Claude ou un autre service sans toucher au reste.
 
 ## Accès des élèves
 
