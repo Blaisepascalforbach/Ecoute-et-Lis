@@ -46,7 +46,7 @@ body[data-theme=sage]{--bg:#dce7e1;--paper:#e7f0eb;--ink:#20302d;--sub:#435b50;-
 <div class="assistant-actions row" role="group" aria-label="Aides de l’assistant"><button id="aiExplain" disabled>Expliquer la phrase</button><button id="aiWords" disabled>Mots difficiles</button><button id="aiSummary" disabled>Résumer le texte</button><button id="aiQuiz" disabled>Questions sur le texte</button></div>
 <div id="aiLog" class="assistant-log" aria-live="polite" aria-label="Réponses de l’assistant"></div>
 <form id="aiForm" class="assistant-form row"><label for="aiInput" class="visually-hidden" id="aiInputLabel">Ma question sur le texte</label><textarea id="aiInput" rows="2" placeholder="Pose ta question sur le texte…" disabled></textarea><button id="aiSend" class="primary" type="submit" disabled>Envoyer</button><button id="aiCancel" type="button" hidden>Arrêter</button></form>
-<p class="hint assistant-note">Les réponses viennent de Gemini (Google) : le texte et tes questions lui sont envoyés. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.</p>
+<p class="hint assistant-note" id="aiNote">Les réponses viennent de Gemini (Google) : le texte et tes questions lui sont envoyés. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.</p>
 </section>
 
 <dialog id="aiKeyDialog" aria-labelledby="aiKeyTitle"><div class="row between"><h2 id="aiKeyTitle">Réglages de l’assistant</h2><button id="aiKeyClose">Fermer</button></div>
@@ -333,6 +333,19 @@ const PROVIDERS={
    if(s===404)return 'Le modèle choisi n’existe pas. Vérifie son nom dans les réglages de l’assistant.';
    if(e instanceof TypeError||/fetch|network/i.test(m))return 'Pas de connexion à Internet : l’assistant ne peut pas répondre.';
    return null}
+ },
+ // Démonstration publiée dans Claude (artifact) : Claude répond via la capacité « sample », sans clé.
+ claude:{
+  label:'Claude (démonstration)',defaultModel:'',api:null,
+  async available(){if(!globalThis.claude?.use)return false;try{this.api??=await globalThis.claude.use('sample')}catch{this.api=null}return !!this.api},
+  async chat({system,history,prompt,schema,signal,onText}){
+   const msgs=[...history,{role:'user',text:prompt}].map(m=>({role:m.role,content:m.text}));
+   msgs[0]={role:'user',content:system+'\n\n---\n\n'+msgs[0].content};
+   if(schema)msgs[msgs.length-1].content+='\n\nRéponds uniquement avec un objet JSON valide qui suit ce schéma, sans aucun texte autour : '+JSON.stringify(schema);
+   const r=await this.api(msgs,{signal,cache:false,onText:onText?({text})=>{if(text&&!/^Thinking/.test(text))onText(text)}:undefined});
+   return r.text||'';
+  },
+  explain(e){if(e?.code==='rate_limited')return 'Trop de demandes en même temps. Attends une minute et réessaie.';if(e?.code==='not_granted')return 'L’assistant Claude n’est pas autorisé sur cette page.';return null}
  }
 };
 const MAX_CHARS=12000;
@@ -342,10 +355,12 @@ const P=()=>PROVIDERS[A.provider];
 
 function setState(s){$('aiState').textContent=s||''}
 function refreshButtons(){for(const id of controls)$(id).disabled=!A.ready||A.busy;$('aiCancel').hidden=!A.busy;document.querySelectorAll('#aiLog .ai-quiz-answer button,#aiLog .ai-quiz-answer textarea').forEach(b=>b.disabled=!A.ready||A.busy)}
-function loadSettings(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');if(PROVIDERS[d.provider])A.provider=d.provider;A.key=d.key||'';A.model=d.model||''}catch{}}
-function saveSettings(){try{localStorage.setItem(STORE,JSON.stringify({provider:A.provider,key:A.key,model:A.model}))}catch{}}
+function loadSettings(){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');A.key=d.key||'';A.model=d.model||''}catch{}}
+function saveSettings(){try{localStorage.setItem(STORE,JSON.stringify({key:A.key,model:A.model}))}catch{}}
+const NOTES={gemini:'Les réponses viennent de Gemini (Google) : le texte et tes questions lui sont envoyés. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.',claude:'Démonstration : les réponses viennent de Claude. Utilise seulement des textes non personnels. L’IA peut se tromper : vérifie dans le texte.'};
 function checkAssistant(){
- A.ready=!!A.key;
+ if(A.key&&A.provider==='claude')A.provider='gemini';
+ A.ready=!!A.key||A.provider==='claude';$('aiNote').textContent=NOTES[A.provider];
  setState(A.ready?'Assistant prêt ('+P().label+'). Choisis une aide ou pose ta question.':'L’assistant a besoin d’une clé API Gemini. Demande à ton enseignant de l’ajouter avec le bouton « Réglages ».');
  refreshButtons();
 }
@@ -376,13 +391,13 @@ async function ask({history=[],prompt,schema=null,signal,onText}){
 // --- Réglages (enseignant) ---
 $('aiKeyOpen').onclick=()=>{$('aiKey').value=A.key;$('aiModel').value=A.model;$('aiModel').placeholder=P().defaultModel;$('aiKeyStatus').textContent='';$('aiKeyDialog').showModal()};
 $('aiKeyClose').onclick=()=>$('aiKeyDialog').close();
-$('aiKeyRemove').onclick=()=>{A.key='';$('aiKey').value='';saveSettings();checkAssistant();$('aiKeyStatus').textContent='Clé effacée de ce navigateur.'};
+$('aiKeyRemove').onclick=()=>{A.key='';if(PROVIDERS.claude.api)A.provider='claude';$('aiKey').value='';saveSettings();checkAssistant();$('aiKeyStatus').textContent='Clé effacée de ce navigateur.'};
 $('aiKeySave').onclick=async()=>{
  const key=$('aiKey').value.trim(),model=$('aiModel').value.trim();if(!key){$('aiKeyStatus').textContent='Colle d’abord une clé.';return}
- A.key=key;A.model=model;saveSettings();checkAssistant();
+ A.key=key;A.model=model;A.provider='gemini';saveSettings();checkAssistant();
  $('aiKeySave').disabled=true;$('aiKeyStatus').textContent='Clé enregistrée. Vérification…';
- try{await P().chat({key,model:model||P().defaultModel,system:'Réponds seulement : OK',history:[],prompt:'Test',signal:AbortSignal.timeout(30000)});$('aiKeyStatus').textContent='Clé enregistrée et vérifiée : l’assistant fonctionne.'}
- catch(e){console.warn(e);$('aiKeyStatus').textContent='Clé enregistrée, mais le test a échoué : '+(P().explain(e)||'erreur inconnue.')}
+ try{await PROVIDERS.gemini.chat({key,model:model||PROVIDERS.gemini.defaultModel,system:'Réponds seulement : OK',history:[],prompt:'Test',signal:AbortSignal.timeout(30000)});$('aiKeyStatus').textContent='Clé enregistrée et vérifiée : l’assistant fonctionne.'}
+ catch(e){console.warn(e);$('aiKeyStatus').textContent='Clé enregistrée, mais le test a échoué : '+(PROVIDERS.gemini.explain(e)||'erreur inconnue.')}
  finally{$('aiKeySave').disabled=false}
 };
 
@@ -508,6 +523,7 @@ function solution(Q,q){task(async signal=>{
 })}
 
 loadSettings();checkAssistant();
+if(!A.key)PROVIDERS.claude.available().then(ok=>{if(ok&&!A.key){A.provider='claude';checkAssistant()}});
 })();
 </script>
 </body></html>
